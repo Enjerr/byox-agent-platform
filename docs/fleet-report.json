@@ -1,0 +1,153 @@
+{
+  "generatedAt": "2026-12-02T16:28:05.031Z",
+  "totalRepos": 6,
+  "passingRepos": 6,
+  "totalTestsPassing": 24,
+  "totalViolations": 0,
+  "repos": [
+    {
+      "name": "byox-git",
+      "role": "Content-Addressable VCS",
+      "description": "SHA-256 object store, zlib compression, LCS unified diff, branching & checkout.",
+      "repoUrlSlug": "byox-git",
+      "audit": {
+        "repo": "byox-git",
+        "passed": true,
+        "filesScanned": 24,
+        "checks": [
+          { "name": "architecture-boundaries", "passed": true, "violations": [] },
+          { "name": "zero-comments", "passed": true, "violations": [] },
+          { "name": "banned-patterns", "passed": true, "violations": [] },
+          { "name": "secret-scan", "passed": true, "violations": [] },
+          { "name": "feature-map-contract", "passed": true, "violations": [] }
+        ],
+        "totalViolations": 0
+      },
+      "tests": { "passed": true, "totalTests": 5, "passedTests": 5, "failedTests": 0, "durationMs": 172 },
+      "hasPreCommitHook": true,
+      "hasCiWorkflow": true,
+      "hasMcpConfig": true,
+      "hasFeatureMap": true
+    },
+    {
+      "name": "byox-shell",
+      "role": "Shell & Pipeline Engine",
+      "description": "Tokenizer, AST parser, pipes, redirection, env interpolation & sandboxed FS.",
+      "repoUrlSlug": "byox-shell",
+      "audit": {
+        "repo": "byox-shell",
+        "passed": true,
+        "filesScanned": 22,
+        "checks": [
+          { "name": "architecture-boundaries", "passed": true, "violations": [] },
+          { "name": "zero-comments", "passed": true, "violations": [] },
+          { "name": "banned-patterns", "passed": true, "violations": [] },
+          { "name": "secret-scan", "passed": true, "violations": [] },
+          { "name": "feature-map-contract", "passed": true, "violations": [] }
+        ],
+        "totalViolations": 0
+      },
+      "tests": { "passed": true, "totalTests": 4, "passedTests": 4, "failedTests": 0, "durationMs": 153 },
+      "hasPreCommitHook": true,
+      "hasCiWorkflow": true,
+      "hasMcpConfig": true,
+      "hasFeatureMap": true
+    },
+    {
+      "name": "byox-http",
+      "role": "Raw TCP HTTP/1.1 Server",
+      "description": "HTTP/1.1 parser/serializer, dynamic router, middleware chain over raw node:net.",
+      "repoUrlSlug": "byox-http",
+      "audit": {
+        "repo": "byox-http",
+        "passed": true,
+        "filesScanned": 22,
+        "checks": [
+          { "name": "architecture-boundaries", "passed": true, "violations": [] },
+          { "name": "zero-comments", "passed": true, "violations": [] },
+          { "name": "banned-patterns", "passed": true, "violations": [] },
+          { "name": "secret-scan", "passed": true, "violations": [] },
+          { "name": "feature-map-contract", "passed": true, "violations": [] }
+        ],
+        "totalViolations": 0
+      },
+      "tests": { "passed": true, "totalTests": 3, "passedTests": 3, "failedTests": 0, "durationMs": 136 },
+      "hasPreCommitHook": true,
+      "hasCiWorkflow": true,
+      "hasMcpConfig": true,
+      "hasFeatureMap": true
+    },
+    {
+      "name": "byox-db",
+      "role": "Embedded SQL & WAL DB",
+      "description": "Mini-SQL parser, sorted primary-key index, atomic transactions & WAL crash recovery.",
+      "repoUrlSlug": "byox-db",
+      "audit": {
+        "repo": "byox-db",
+        "passed": true,
+        "filesScanned": 24,
+        "checks": [
+          { "name": "architecture-boundaries", "passed": true, "violations": [] },
+          { "name": "zero-comments", "passed": true, "violations": [] },
+          { "name": "banned-patterns", "passed": true, "violations": [] },
+          { "name": "secret-scan", "passed": true, "violations": [] },
+          { "name": "feature-map-contract", "passed": true, "violations": [] }
+        ],
+        "totalViolations": 0
+      },
+      "tests": { "passed": true, "totalTests": 4, "passedTests": 4, "failedTests": 0, "durationMs": 161 },
+      "hasPreCommitHook": true,
+      "hasCiWorkflow": true,
+      "hasMcpConfig": true,
+      "hasFeatureMap": true
+    },
+    {
+      "name": "byox-lang",
+      "role": "Language & AST Linter",
+      "description": "Pratt parser, closure interpreter & static AST guardrail linter.",
+      "repoUrlSlug": "byox-lang",
+      "audit": {
+        "repo": "byox-lang",
+        "passed": true,
+        "filesScanned": 24,
+        "checks": [
+          { "name": "architecture-boundaries", "passed": true, "violations": [] },
+          { "name": "zero-comments", "passed": true, "violations": [] },
+          { "name": "banned-patterns", "passed": true, "violations": [] },
+          { "name": "secret-scan", "passed": true, "violations": [] },
+          { "name": "feature-map-contract", "passed": true, "violations": [] }
+        ],
+        "totalViolations": 0
+      },
+      "tests": { "passed": true, "totalTests": 3, "passedTests": 3, "failedTests": 0, "durationMs": 165 },
+      "hasPreCommitHook": true,
+      "hasCiWorkflow": true,
+      "hasMcpConfig": true,
+      "hasFeatureMap": true
+    },
+    {
+      "name": "byox-agent-platform",
+      "role": "Agent Infra & Curriculum",
+      "description": "Hard Guardrails scanner, Coordinator-Executor-Evaluator Skill optimizer & Public CV.",
+      "repoUrlSlug": "byox-agent-platform",
+      "audit": {
+        "repo": "byox-agent-platform",
+        "passed": true,
+        "filesScanned": 40,
+        "checks": [
+          { "name": "architecture-boundaries", "passed": true, "violations": [] },
+          { "name": "zero-comments", "passed": true, "violations": [] },
+          { "name": "banned-patterns", "passed": true, "violations": [] },
+          { "name": "secret-scan", "passed": true, "violations": [] },
+          { "name": "feature-map-contract", "passed": true, "violations": [] }
+        ],
+        "totalViolations": 0
+      },
+      "tests": { "passed": true, "totalTests": 5, "passedTests": 5, "failedTests": 0, "durationMs": 287 },
+      "hasPreCommitHook": true,
+      "hasCiWorkflow": true,
+      "hasMcpConfig": true,
+      "hasFeatureMap": true
+    }
+  ]
+}
