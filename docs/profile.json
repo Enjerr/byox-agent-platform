@@ -67,7 +67,7 @@
           "Interlocuci√≥n con cliente y liderazgo √°gil: Toma directa de requisitos funcionales y t√©cnicos con stakeholders p√∫blicos y privados, evaluaci√≥n de impacto en subsistemas interconectados, documentaci√≥n de patrones reutilizables y coordinaci√≥n operativa bajo metodolog√≠a Scrum."
         ],
         "en": [
-          "Mission-critical microservices and batch pipelines for CaixaBank, Banco Santander, Vodafone, Social Security, and Ministry of Energy with Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Hibernate/JPA, Oracle (PL/SQL), and MongoDB.",
+          "Microservice architecture & mission-critical batch processing: Design and evolution of enterprise and banking software for CaixaBank, Banco Santander, Vodafone, Social Security, and Ministry of Energy using Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Hibernate/JPA, Oracle (PL/SQL), and MongoDB.",
           "AI Agents, Cloud & DevOps integration: Autonomous AI agent-assisted SDLC workflows (Copilot, AI assistants), Docker containerization, deployments on Google Cloud Platform (GCP) and AWS, version control, and JUnit testing.",
           "Client stakeholder leadership & Scrum: Direct functional/technical requirement gathering across public and private stakeholders, cross-system impact analysis, reusable pattern documentation, and agile coordination."
         ]
@@ -83,13 +83,13 @@
       "highlights": {
         "es": [
           "5 herramientas gen√©ricas desde cero en TypeScript/Node 26 (byox-git, byox-shell, byox-http sobre TCP puro, byox-db con WAL y byox-lang con linter AST) en repositorios independientes con fronteras estrictas core -> adapters -> ui/cli.",
-          "Pipeline Agent Evals (Coordinador -> Ejecutores en paralelo -> Evaluador) optimizando SKILL.md de 12.5/100 a 100/100 en 2 iteraciones.",
-          "Hard Guardrails con 24/24 tests pasando y 0 violaciones: cero comentarios en src/, cero useEffect/any/eval, esc√°ner de credenciales, FEATURE_MAP.md."
+          "Pipeline Agent Evals (Coordinador -> Ejecutores en paralelo -> Evaluador) optimizando autom√°ticamente SKILL.md de 12.5/100 a 100/100 en 2 iteraciones.",
+          "Hard Guardrails con 24/24 tests pasando y 0 violaciones: cero comentarios en src/, cero useEffect/any/eval, esc√°ner de credenciales, FEATURE_MAP.md y verificaci√≥n autom√°tica de UI."
         ],
         "en": [
           "5 from-scratch generic tools in TypeScript/Node 26 (byox-git, byox-shell, raw TCP byox-http, WAL-backed byox-db, and AST-linted byox-lang) across independent repos with strict core -> adapters -> ui/cli boundaries.",
           "Automated Agent Evals pipeline (Coordinator -> Parallel Executors -> Evaluator) raising SKILL.md compliance from 12.5/100 to 100/100 in 2 iterations.",
-          "Hard Guardrails with 24/24 passing tests and 0 violations: zero comments in src/, zero useEffect/any/eval, secret scanning, and FEATURE_MAP.md."
+          "Hard Guardrails with 24/24 passing tests and 0 violations: zero comments in src/, zero useEffect/any/eval, secret scanning, FEATURE_MAP.md, and automated UI verification."
         ]
       }
     },
@@ -99,10 +99,10 @@
         "en": "Developer / Functional Analyst"
       },
       "org": "Tecnolog√≠as Plexus",
-      "period": "04/2021 ‚Äî  04/2022",
+      "period": "04/2021 ‚Äî 04/2022",
       "highlights": {
         "es": [
-          "Consultor√≠a financiera (ABANCA) en Medios de Pago: Desarrollo, an√°lisis de datos y dise√±o funcional en Medios de Pago, liderando la migraci√≥n de l√≥gica de negocio desde sistemas heredados PL/I hacia arquitecturas orientadas a servicios en Java, Spring DI, Spring Test e Hibernate/JPA.",
+          "Consultor√≠a financiera (ABANCA): Desarrollo, an√°lisis de datos y dise√±o funcional en Medios de Pago, liderando la migraci√≥n de l√≥gica de negocio desde sistemas heredados PL/I hacia arquitecturas orientadas a servicios en Java, Spring DI, Spring Test e Hibernate/JPA.",
           "Seguridad y calidad del software: Implementaci√≥n de est√°ndares de criptograf√≠a, seguridad de la informaci√≥n y optimizaci√≥n de consultas y procedimientos almacenados sobre Oracle (PL/SQL)."
         ],
         "en": [
@@ -120,7 +120,7 @@
       "period": "01/2019 ‚Äî 04/2021",
       "highlights": {
         "es": [
-          "Ingenieria de microservicios bancarios (BCC - Cajamar): Desarrollo y mantenimiento evolutivo de ecosistemas distribuidos financieros con Java, Spring Framework, Spring Batch, Spring Integration y arquitectura de bases de datos SQL y NoSQL (MongoDB).",
+          "Ingenier√≠a de microservicios bancarios (BCC - Cajamar): Desarrollo y mantenimiento evolutivo de ecosistemas distribuidos financieros con Java, Spring Framework, Spring Batch, Spring Integration y arquitectura de bases de datos SQL y NoSQL (MongoDB).",
           "Pr√°cticas DevOps y automatizaci√≥n: Gesti√≥n de ciclos de integraci√≥n continua, control de versiones y automatizaci√≥n de despliegues mediante Git, Bitbucket, Maven y scripting en Bash."
         ],
         "en": [
@@ -170,8 +170,8 @@
         "es": "Formaci√≥n Especializada Continua",
         "en": "Continuous Specialized Training"
       },
-      "institution: "Arquitectura de SZX‹õ‹Ÿ\ùöX⁄[‹»
-‹ö[ôÀ‹ö[ô»ò]⁄‹ö[ô»€›Y
-K\⁄\›[ù\»PHH⁄]Xà€‹[›\ÿ\úõ€»][\]Yõ‹õXH€€àõ]\à
-
-HHŸY›\öYYHH[ôõ‹õXX⁄pÏ€àãàú\ö[Ÿéàê€€ù[ùXHÇàBàBüB
+      "institution": "Arquitectura de Microservicios (Spring, Spring Batch, Spring Cloud), Asistentes IA y GitHub Copilot, Desarrollo Multiplataforma con Flutter (400h) y Seguridad de la Informaci√≥n",
+      "period": "Continua"
+    }
+  ]
+}
