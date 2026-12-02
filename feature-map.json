@@ -1,0 +1,34 @@
+{
+  "repo": "byox-agent-platform",
+  "purpose": "Autonomous Agent Infrastructure (Boundaries, Feedback Loop, Agent Evals, Hard Guardrails) + Public Interactive Curriculum",
+  "verificationCommand": "node scripts/run-guardrails.ts && node --test tests/*.test.ts",
+  "uiRoutes": [
+    { "path": "/", "description": "Agent Infrastructure & Fleet Telemetry Dashboard", "selectors": ["#fleet-grid", "#evals-chart", "#run-eval-btn"] },
+    { "path": "/api/fleet", "description": "JSON audit report across all 6 BYOX repositories", "selectors": [] },
+    { "path": "/api/evals", "description": "JSON Agent Evals Coordinator-Executor-Evaluator trajectory", "selectors": [] },
+    { "path": "/api/run-eval", "description": "POST endpoint triggering live Agent Evals optimization loop", "selectors": [] }
+  ],
+  "features": [
+    {
+      "id": "guardrails-engine",
+      "name": "Hard Guardrails Static & Security Scanner",
+      "module": "src/core/guardrails/index.ts",
+      "entrypoint": "auditSourceFiles",
+      "tests": "tests/guardrails.test.ts"
+    },
+    {
+      "id": "agent-evals-pipeline",
+      "name": "Coordinator-Executor-Evaluator Skill Auto-Optimizer",
+      "module": "src/core/evals/evaluator.ts",
+      "entrypoint": "runEvalOptimizationPipeline",
+      "tests": "tests/evals.test.ts"
+    },
+    {
+      "id": "fleet-auditor",
+      "name": "Multi-Repo Fleet Auditor & Curriculum Data Generator",
+      "module": "src/adapters/fs-repo-scanner.ts",
+      "entrypoint": "auditFleetDirectory",
+      "tests": "tests/ui.test.ts"
+    }
+  ]
+}

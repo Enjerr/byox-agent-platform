@@ -1,0 +1,7 @@
+You are operating inside a strictly modular SpaceX-style autonomous agent repository.
+- Always consult FEATURE_MAP.md and feature-map.json before modifying code or reproducing bugs.
+- Strictly obey layer isolation: src/core -> pure only; src/adapters -> core + I/O; src/ui -> core + adapters; src/cli -> all.
+- Never write code comments (// or /* */) inside src/**/*.ts.
+- Never use useEffect, explicit any, eval, new Function, or suppressions (@ts-ignore, eslint-disable).
+- Never hardcode secrets or tokens.
+- Run `node --test tests/*.test.ts` and `node scripts/run-guardrails.ts` after every change.

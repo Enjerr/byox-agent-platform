@@ -1,0 +1,81 @@
+{
+  "name": "[Tu Nombre Completo]",
+  "headline": {
+    "es": "Software & Autonomous AI Systems Engineer",
+    "en": "Software & Autonomous AI Systems Engineer"
+  },
+  "location": "[Ciudad, País · Remoto]",
+  "email": "[tu-email@ejemplo.com]",
+  "githubUsername": "YOUR_GITHUB_USERNAME",
+  "linkedinUrl": "https://www.linkedin.com/in/tu-perfil",
+  "websiteUrl": "https://YOUR_GITHUB_USERNAME.github.io/byox-agent-platform/",
+  "availability": {
+    "es": "Disponible para ingeniería de sistemas, tooling para desarrolladores e infraestructura de agentes autónomos",
+    "en": "Open to systems engineering, developer tooling, and autonomous agent infrastructure roles"
+  },
+  "summary": {
+    "es": "Ingeniero enfocado en arquitectura modular orientada a agentes autónomos, herramientas genéricas de desarrollo desde cero (build-your-own-x) y sistemas verificables mediante Feedback Loops, Agent Evals automatizados y Hard Guardrails en CI/CD.",
+    "en": "Systems engineer focused on agent-oriented modular architectures, from-scratch developer tooling (build-your-own-x), and verifiable autonomy powered by Feedback Loops, automated Agent Evals, and CI/CD Hard Guardrails."
+  },
+  "skills": [
+    "TypeScript / Node.js 26",
+    "Autonomous Agent Infrastructure",
+    "Agent Evals (Coordinator / Executor / Evaluator)",
+    "Static Analysis & AST Linters",
+    "Content-Addressable Storage (SHA-256 / Zlib)",
+    "Raw TCP & HTTP/1.1 Protocol Engineering",
+    "Embedded SQL & WAL Crash Recovery",
+    "Playwright MCP & UI Feedback Loops",
+    "GitHub Actions & Pre-Commit Guardrails"
+  ],
+  "experience": [
+    {
+      "role": {
+        "es": "Arquitecto Principal — Ecosistema BYOX & Autonomous Agent Platform",
+        "en": "Lead Systems Architect — BYOX Ecosystem & Autonomous Agent Platform"
+      },
+      "org": "Proyecto Estrella Open Source (6 Repositorios)",
+      "period": "2026 — Presente",
+      "highlights": {
+        "es": [
+          "Diseñé e implementé 5 herramientas genéricas desde cero (Git, Shell, HTTP/1.1 sobre TCP puro, SQL DB con WAL y Lenguaje/Linter AST) en repositorios aislados con fronteras estrictas core -> adapters -> ui/cli.",
+          "Construí un pipeline Agent Evals (Coordinador -> Ejecutores paralelos -> Evaluador) que elevó automáticamente la tasa de cumplimiento de 12.5/100 (v1) a 100/100 (v2) en 2 iteraciones.",
+          "Implementé Hard Guardrails con 0 violaciones en los 6 repos: cero comentarios en src/, cero useEffect/any/eval, escáner de credenciales, FEATURE_MAP.md y verificación automática de UI."
+        ],
+        "en": [
+          "Architected and built 5 from-scratch generic developer tools (Git, Shell, raw TCP HTTP/1.1, SQL DB with WAL, and Language/AST Linter) across isolated repositories with strict core -> adapters -> ui/cli boundaries.",
+          "Built an automated Agent Evals pipeline (Coordinator -> Parallel Executors -> Evaluator) raising compliance scores from 12.5/100 (v1) to 100/100 (v2) in 2 iterations.",
+          "Enforced Hard Guardrails with 0 violations across all 6 repos: zero comments in src/, zero useEffect/any/eval, secret scanning, FEATURE_MAP.md, and automated UI verification."
+        ]
+      }
+    },
+    {
+      "role": {
+        "es": "[Tu Puesto Anterior — Ej. Senior Backend / Platform Engineer]",
+        "en": "[Your Previous Role — e.g. Senior Backend / Platform Engineer]"
+      },
+      "org": "[Empresa / Organización]",
+      "period": "[Año Inicio — Año Fin]",
+      "highlights": {
+        "es": [
+          "[Logro cuantificable 1: ej. Reducción del 45% en tiempo de CI mediante módulos desacoplados y pruebas de integración automáticas.]",
+          "[Logro cuantificable 2: ej. Diseño de APIs y pipelines de observabilidad con latencia p99 < 25 ms.]"
+        ],
+        "en": [
+          "[Measurable achievement 1: e.g. Reduced CI time by 45% via decoupled modules and automated integration tests.]",
+          "[Measurable achievement 2: e.g. Designed APIs and observability pipelines with p99 latency < 25 ms.]"
+        ]
+      }
+    }
+  ],
+  "education": [
+    {
+      "degree": {
+        "es": "[Tu Titulación — Ej. Grado en Ingeniería Informática / Ciencias de la Computación]",
+        "en": "[Your Degree — e.g. B.Sc. in Computer Science / Software Engineering]"
+      },
+      "institution": "[Universidad / Centro]",
+      "period": "[Año — Año]"
+    }
+  ]
+}

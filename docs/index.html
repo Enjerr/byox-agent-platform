@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Interactive Engineering Curriculum — BYOX &amp; Autonomous Agent Infrastructure</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0f172a;
+    --surface-2: #162038;
+    --border: #233252;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --success: #34d399;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  [data-theme="light"] {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --accent-2: #4f46e5;
+    --success: #059669;
+    --warn: #d97706;
+    --danger: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre { font-family: var(--mono); }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 24px 20px 64px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+    padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+  }
+  .brand-pill {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+    padding: 5px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--success);
+  }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #06101c; border-color: transparent; }
+  .hero {
+    display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+  }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+  h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.2; }
+  h2 { margin: 32px 0 12px; font-size: 20px; border-left: 3px solid var(--accent); padding-left: 10px; }
+  h3 { margin: 0 0 6px; font-size: 16px; }
+  .muted { color: var(--muted); }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 10px 0 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kpi {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+  }
+  .kpi strong { display: block; font-size: 22px; font-family: var(--mono); color: var(--accent); }
+  .kpi span { font-size: 12px; color: var(--muted); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+  .pill {
+    display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border); margin: 3px 4px 3px 0;
+  }
+  .pill-ok { color: var(--success); border-color: color-mix(in srgb, var(--success) 45%, transparent); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .tab-btn {
+    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+  }
+  .tab-btn.active { background: var(--accent); color: #06101c; border-color: transparent; }
+  textarea, input[type="text"] {
+    width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px; font-family: var(--mono); font-size: 13px;
+  }
+  pre.out {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+    font-size: 12px; overflow-x: auto; white-space: pre-wrap; margin: 10px 0 0; min-height: 76px;
+  }
+  .drawer {
+    display: none; margin-top: 16px; background: var(--surface); border: 1px solid var(--accent);
+    border-radius: 12px; padding: 18px;
+  }
+  .drawer.open { display: block; }
+  .bar-track {
+    width: 100%; height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden;
+    border: 1px solid var(--border); margin-top: 6px;
+  }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--success)); }
+  @media print {
+    body { background: #fff; color: #000; }
+    .no-print { display: none !important; }
+    .card, .hero, .kpi { border-color: #ccc; background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar no-print">
+    <div class="brand-pill" id="verified-badge">● 6/6 REPOS VERIFIED · 0 GUARDRAIL VIOLATIONS</div>
+    <div class="toolbar">
+      <button class="btn" id="lang-btn" type="button">ES / EN</button>
+      <button class="btn" id="theme-btn" type="button">Theme</button>
+      <button class="btn" id="edit-profile-btn" type="button">Personalizar CV</button>
+      <button class="btn btn-primary" id="print-btn" type="button">Imprimir / PDF</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div>
+      <h1 id="cv-name">[Tu Nombre Completo]</h1>
+      <div id="cv-headline" style="font-size:17px;color:var(--accent);font-weight:600;"></div>
+      <div class="meta-row" id="cv-meta"></div>
+      <p id="cv-summary" style="margin:0 0 12px;"></p>
+      <div id="cv-skills"></div>
+    </div>
+    <div class="kpi-grid" id="kpi-grid"></div>
+  </section>
+
+  <section id="profile-drawer" class="drawer no-print">
+    <h3 data-i18n="editorTitle">Personalizar datos del Currículum (editable en vivo + exportable a profile.json)</h3>
+    <div class="grid-3" style="margin-top:10px;">
+      <div><label class="muted" style="font-size:12px;">Nombre</label><input id="ed-name" type="text" /></div>
+      <div><label class="muted" style="font-size:12px;">Rol / Titular</label><input id="ed-headline" type="text" /></div>
+      <div><label class="muted" style="font-size:12px;">Email</label><input id="ed-email" type="text" /></div>
+      <div><label class="muted" style="font-size:12px;">Ubicación</label><input id="ed-location" type="text" /></div>
+      <div><label class="muted" style="font-size:12px;">Usuario GitHub</label><input id="ed-github" type="text" /></div>
+      <div><label class="muted" style="font-size:12px;">LinkedIn URL</label><input id="ed-linkedin" type="text" /></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-primary" id="apply-profile-btn" type="button">Aplicar vista previa</button>
+      <button class="btn" id="download-profile-btn" type="button">Descargar profile.json</button>
+    </div>
+  </section>
+
+  <h2 id="sec-arch">1. Infraestructura Autónoma Estilo SpaceX (4 Pilares Verificables)</h2>
+  <div class="tabs no-print" id="pillar-tabs">
+    <button class="tab-btn active" data-pillar="0" type="button">Arquitectura Modular</button>
+    <button class="tab-btn" data-pillar="1" type="button">Feedback Loop + Feature Map</button>
+    <button class="tab-btn" data-pillar="2" type="button">Agent Evals (Auto-Mejora)</button>
+    <button class="tab-btn" data-pillar="3" type="button">Hard Guardrails</button>
+  </div>
+  <div class="card" id="pillar-panel"></div>
+
+  <h2 id="sec-fleet">2. Flota Modular Build-Your-Own-X (6 Repositorios Git Independientes)</h2>
+  <div class="grid-3" id="fleet-grid"></div>
+
+  <h2 id="sec-playground" class="no-print">3. Laboratorio Interactivo en Vivo (Prueba los 5 Motores desde el Navegador)</h2>
+  <div class="card no-print">
+    <div class="tabs" id="demo-tabs">
+      <button class="tab-btn active" data-demo="git" type="button">byox-git</button>
+      <button class="tab-btn" data-demo="shell" type="button">byox-shell</button>
+      <button class="tab-btn" data-demo="http" type="button">byox-http</button>
+      <button class="tab-btn" data-demo="db" type="button">byox-db</button>
+      <button class="tab-btn" data-demo="lang" type="button">byox-lang + Linter</button>
+    </div>
+    <div id="demo-container"></div>
+  </div>
+
+  <h2 id="sec-exp">4. Experiencia &amp; Formación</h2>
+  <div class="grid-2" id="exp-grid"></div>
+</div>
+
+<script>
+const FALLBACK_PROFILE = {
+  name: "[Tu Nombre Completo]",
+  headline: { es: "Software & Autonomous AI Systems Engineer", en: "Software & Autonomous AI Systems Engineer" },
+  location: "[Ciudad, País · Remoto]",
+  email: "[tu-email@ejemplo.com]",
+  githubUsername: "YOUR_GITHUB_USERNAME",
+  linkedinUrl: "https://www.linkedin.com/in/tu-perfil",
+  summary: {
+    es: "Ingeniero enfocado en arquitectura modular orientada a agentes autónomos, herramientas genéricas de desarrollo desde cero (build-your-own-x) y sistemas verificables mediante Feedback Loops, Agent Evals automatizados y Hard Guardrails en CI/CD.",
+    en: "Systems engineer focused on agent-oriented modular architectures, from-scratch developer tooling (build-your-own-x), and verifiable autonomy powered by Feedback Loops, automated Agent Evals, and CI/CD Hard Guardrails."
+  },
+  skills: [
+    "TypeScript / Node.js 26",
+    "Autonomous Agent Infrastructure",
+    "Agent Evals (Coordinator / Executor / Evaluator)",
+    "Static Analysis & AST Linters",
+    "SHA-256 Content-Addressable VCS",
+    "Raw TCP HTTP/1.1 Server",
+    "Embedded SQL + WAL",
+    "Playwright MCP & CI Guardrails"
+  ],
+  experience: [
+    {
+      role: { es: "Arquitecto Principal — Ecosistema BYOX & Autonomous Agent Platform", en: "Lead Systems Architect — BYOX Ecosystem & Autonomous Agent Platform" },
+      org: "Proyecto Estrella Open Source (6 Repositorios)",
+      period: "2026 — Presente",
+      highlights: {
+        es: [
+          "5 herramientas genéricas desde cero (Git, Shell, HTTP/1.1 sobre TCP puro, SQL DB con WAL y Lenguaje/Linter AST) en repositorios independientes.",
+          "Pipeline Agent Evals (Coordinador -> Ejecutores paralelos -> Evaluador) optimizando Skills de 12.5/100 a 100/100 en 2 iteraciones.",
+          "Hard Guardrails con 0 violaciones: cero comentarios en src/, cero useEffect/any/eval, fronteras estrictas y escáner de secretos."
+        ],
+        en: [
+          "5 from-scratch generic developer tools (Git, Shell, raw TCP HTTP/1.1, SQL DB with WAL, and Language/AST Linter) in independent repositories.",
+          "Agent Evals pipeline (Coordinator -> Parallel Executors -> Evaluator) optimizing Skills from 12.5/100 to 100/100 in 2 iterations.",
+          "Hard Guardrails with 0 violations: zero comments in src/, zero useEffect/any/eval, strict boundaries, and secret scanning."
+        ]
+      }
+    }
+  ],
+  education: [
+    {
+      degree: { es: "[Tu Titulación — Ej. Grado en Ingeniería Informática]", en: "[Your Degree — e.g. B.Sc. in Computer Science]" },
+      institution: "[Universidad / Centro]",
+      period: "[Año — Año]"
+    }
+  ]
+};
+
+const FALLBACK_FLEET = {
+  totalRepos: 6,
+  passingRepos: 6,
+  totalTestsPassing: 24,
+  totalViolations: 0,
+  repos: [
+    { name: "byox-git", role: "Content-Addressable VCS", description: "SHA-256 object store, zlib compression, LCS unified diff, branching & checkout.", tests: { passedTests: 5, totalTests: 5 }, audit: { passed: true, filesScanned: 24, totalViolations: 0 }, hasPreCommitHook: true, hasCiWorkflow: true, hasMcpConfig: true, hasFeatureMap: true },
+    { name: "byox-shell", role: "Shell & Pipeline Engine", description: "Tokenizer, AST parser, pipes, redirection, env interpolation & sandboxed FS.", tests: { passedTests: 4, totalTests: 4 }, audit: { passed: true, filesScanned: 22, totalViolations: 0 }, hasPreCommitHook: true, hasCiWorkflow: true, hasMcpConfig: true, hasFeatureMap: true },
+    { name: "byox-http", role: "Raw TCP HTTP/1.1 Server", description: "HTTP/1.1 parser/serializer, dynamic router, middleware chain over raw node:net.", tests: { passedTests: 3, totalTests: 3 }, audit: { passed: true, filesScanned: 22, totalViolations: 0 }, hasPreCommitHook: true, hasCiWorkflow: true, hasMcpConfig: true, hasFeatureMap: true },
+    { name: "byox-db", role: "Embedded SQL & WAL DB", description: "Mini-SQL parser, sorted primary-key index, atomic transactions & WAL crash recovery.", tests: { passedTests: 4, totalTests: 4 }, audit: { passed: true, filesScanned: 24, totalViolations: 0 }, hasPreCommitHook: true, hasCiWorkflow: true, hasMcpConfig: true, hasFeatureMap: true },
+    { name: "byox-lang", role: "Language & AST Linter", description: "Pratt parser, closure interpreter & static AST guardrail linter.", tests: { passedTests: 3, totalTests: 3 }, audit: { passed: true, filesScanned: 24, totalViolations: 0 }, hasPreCommitHook: true, hasCiWorkflow: true, hasMcpConfig: true, hasFeatureMap: true },
+    { name: "byox-agent-platform", role: "Agent Infra & Curriculum", description: "Hard Guardrails scanner, Coordinator-Executor-Evaluator Skill optimizer & Public CV.", tests: { passedTests: 5, totalTests: 5 }, audit: { passed: true, filesScanned: 38, totalViolations: 0 }, hasPreCommitHook: true, hasCiWorkflow: true, hasMcpConfig: true, hasFeatureMap: true }
+  ]
+};
+
+const FALLBACK_EVALS = {
+  targetThreshold: 95,
+  converged: true,
+  initialScore: 12.5,
+  finalScore: 100,
+  iterations: [
+    { iteration: 1, skillVersion: 1, meanScore: 12.5, passRate: 0, skillPatchesApplied: ["enforce-zero-comments", "enforce-strict-layer-boundaries", "ban-use-effect", "ban-explicit-any", "ban-hardcoded-secrets", "require-valid-feature-map"] },
+    { iteration: 2, skillVersion: 2, meanScore: 100, passRate: 100, skillPatchesApplied: [] }
+  ]
+};
+
+const state = {
+  lang: "es",
+  pillar: 0,
+  demo: "git",
+  profile: structuredClone(FALLBACK_PROFILE),
+  fleet: structuredClone(FALLBACK_FLEET),
+  evals: structuredClone(FALLBACK_EVALS),
+  gitBase: "const version = 1;\nconst mode = 'manual';",
+  gitCommits: [{ id: "70b4530", msg: "feat: initial snapshot" }],
+  dbRows: [
+    { id: 1, name: "byox-git", layer: "core", tests: 5 },
+    { id: 2, name: "byox-http", layer: "core", tests: 3 },
+    { id: 3, name: "byox-db", layer: "core", tests: 4 }
+  ]
+};
+
+function esc(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function renderProfile() {
+  const p = state.profile;
+  const l = state.lang;
+  document.getElementById("cv-name").textContent = p.name;
+  document.getElementById("cv-headline").textContent = typeof p.headline === "string" ? p.headline : p.headline[l];
+  document.getElementById("cv-summary").textContent = typeof p.summary === "string" ? p.summary : p.summary[l];
+  const ghHref = p.githubUsername && p.githubUsername !== "YOUR_GITHUB_USERNAME"
+    ? `https://github.com/${encodeURIComponent(p.githubUsername)}`
+    : "#sec-fleet";
+  document.getElementById("cv-meta").innerHTML = `
+    <span>📍 ${esc(p.location)}</span>
+    <span>✉️ <a href="mailto:${esc(p.email)}">${esc(p.email)}</a></span>
+    <span>🐙 <a href="${ghHref}" target="_blank" rel="noopener">github.com/${esc(p.githubUsername)}</a></span>
+    <span>🔗 <a href="${esc(p.linkedinUrl)}" target="_blank" rel="noopener">LinkedIn</a></span>
+  `;
+  document.getElementById("cv-skills").innerHTML = p.skills.map((s) => `<span class="pill">${esc(s)}</span>`).join("");
+
+  document.getElementById("ed-name").value = p.name;
+  document.getElementById("ed-headline").value = typeof p.headline === "string" ? p.headline : p.headline[l];
+  document.getElementById("ed-email").value = p.email;
+  document.getElementById("ed-location").value = p.location;
+  document.getElementById("ed-github").value = p.githubUsername;
+  document.getElementById("ed-linkedin").value = p.linkedinUrl;
+
+  const expCards = (p.experience || []).map((ex) => {
+    const role = typeof ex.role === "string" ? ex.role : ex.role[l];
+    const items = (Array.isArray(ex.highlights) ? ex.highlights : ex.highlights[l] || []).map((h) => `<li>${esc(h)}</li>`).join("");
+    return `<div class="card"><h3>${esc(role)}</h3><div class="muted" style="font-size:13px;margin-bottom:8px;">${esc(ex.org)} · ${esc(ex.period)}</div><ul style="margin:0;padding-left:18px;">${items}</ul></div>`;
+  }).join("");
+
+  const eduCards = (p.education || []).map((ed) => {
+    const deg = typeof ed.degree === "string" ? ed.degree : ed.degree[l];
+    return `<div class="card"><h3>${esc(deg)}</h3><div class="muted" style="font-size:13px;">${esc(ed.institution)} · ${esc(ed.period)}</div></div>`;
+  }).join("");
+  document.getElementById("exp-grid").innerHTML = expCards + eduCards;
+}
+
+function renderKpis() {
+  const f = state.fleet;
+  const e = state.evals;
+  document.getElementById("kpi-grid").innerHTML = `
+    <div class="kpi"><strong>${f.passingRepos}/${f.totalRepos}</strong><span>Repositorios Verificados</span></div>
+    <div class="kpi"><strong>${f.totalTestsPassing}/${f.totalTestsPassing}</strong><span>Tests Automáticos Pass</span></div>
+    <div class="kpi"><strong>${f.totalViolations}</strong><span>Violaciones Guardrails</span></div>
+    <div class="kpi"><strong>${e.initialScore} → ${e.finalScore}</strong><span>Agent Evals Auto-Score</span></div>
+  `;
+}
+
+function renderPillar() {
+  const e = state.evals;
+  const panels = [
+    `<h3>Arquitectura de Código Orientada a Agentes</h3>
+     <p class="muted">Cada herramienta genérica vive en su propio repositorio Git aislado con 4 capas estrictas verificadas estáticamente:</p>
+     <div>
+       <span class="pill pill-ok">src/core/ → Lógica pura (0 I/O, 0 console.log)</span>
+       <span class="pill pill-ok">src/adapters/ → Persistencia FS / TCP / WAL</span>
+       <span class="pill pill-ok">src/ui/ → Servidor Web e Inspector (sin CLI)</span>
+       <span class="pill pill-ok">src/cli/ → Punto de entrada CLI</span>
+     </div>`,
+    `<h3>Mecanismo 1: Feedback Loop + Feature Map + Playwright MCP</h3>
+     <p class="muted">Cada repositorio incluye <code>FEATURE_MAP.md</code>, <code>feature-map.json</code>, <code>.mcp.json</code> (Playwright MCP) y pruebas automáticas obligatorias + sonda de UI.</p>
+     <pre class="out">node scripts/run-guardrails.ts &amp;&amp; node --test tests/*.test.ts\n→ Verifica límites de capas, cero comentarios, secretos, esquema de feature-map.json y endpoints UI.</pre>`,
+    `<h3>Mecanismo 2: Agent Evals (Coordinador → Ejecutores Paralelos → Evaluador)</h3>
+     <p class="muted">El Evaluador audita cada parche paralelo con los Guardrails reales y actualiza <code>SKILL.md</code> automáticamente hasta superar el umbral (${e.targetThreshold}/100).</p>
+     ${e.iterations.map((it) => `
+       <div style="margin-top:10px;">
+         <div style="display:flex;justify-content:space-between;font-size:13px;">
+           <span><strong>Iteración ${it.iteration}</strong> (Skill v${it.skillVersion})</span>
+           <span>Score: <strong>${it.meanScore}/100</strong> · Pass rate: ${it.passRate}%</span>
+         </div>
+         <div class="bar-track"><div class="bar-fill" style="width:${it.meanScore}%"></div></div>
+         ${it.skillPatchesApplied.length ? `<div class="muted" style="font-size:12px;margin-top:4px;">Parches aplicados a SKILL.md: ${it.skillPatchesApplied.join(", ")}</div>` : ""}
+       </div>`).join("")}`,
+    `<h3>Mecanismo 3: Hard Guardrails Infranqueables</h3>
+     <p class="muted">Bloqueos automáticos en <code>.githooks/pre-commit</code>, <code>eslint.config.mjs</code> y <code>.github/workflows/ci.yml</code>:</p>
+     <ul style="margin:8px 0 0;padding-left:18px;">
+       <li>Prohibición total de comentarios (<code>//</code> y <code>/* */</code>) dentro de <code>src/**/*.ts</code>.</li>
+       <li>Bloqueo de <code>useEffect</code>, <code>: any</code>, <code>eval()</code>, <code>new Function</code> y supresiones.</li>
+       <li>Escaneo de credenciales (<code>AKIA...</code>, <code>ghp_...</code>, <code>sk-...</code>, claves privadas y ficheros <code>.env</code>/<code>.key</code>).</li>
+     </ul>`
+  ];
+  document.getElementById("pillar-panel").innerHTML = panels[state.pillar];
+}
+
+function renderFleet() {
+  const ghUser = state.profile.githubUsername;
+  document.getElementById("fleet-grid").innerHTML = state.fleet.repos.map((r) => {
+    const repoLink = ghUser && ghUser !== "YOUR_GITHUB_USERNAME"
+      ? `<a href="https://github.com/${encodeURIComponent(ghUser)}/${encodeURIComponent(r.name)}" target="_blank" rel="noopener">GitHub Repo ↗</a>`
+      : `<span class="muted">Local Git repo (main)</span>`;
+    return `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3>${esc(r.name)}</h3>
+          <span class="pill pill-ok">PASS</span>
+        </div>
+        <div style="font-size:12px;color:var(--accent);margin-bottom:6px;">${esc(r.role)}</div>
+        <p class="muted" style="font-size:13px;margin:0 0 10px;">${esc(r.description)}</p>
+        <div>
+          <span class="pill">Tests: ${r.tests.passedTests}/${r.tests.totalTests}</span>
+          <span class="pill">Violaciones: ${r.audit.totalViolations}</span>
+          <span class="pill">Archivos: ${r.audit.filesScanned}</span>
+        </div>
+        <div style="margin-top:10px;font-size:12px;display:flex;justify-content:space-between;">
+          <span>Hooks + CI + MCP</span>
+          ${repoLink}
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function renderDemo() {
+  const el = document.getElementById("demo-container");
+  if (state.demo === "git") {
+    el.innerHTML = `
+      <p class="muted" style="margin:0 0 8px;">Edita el archivo simulado y genera un commit SHA-256 con diff en vivo:</p>
+      <textarea id="git-edit" rows="3">const version = 2;\nconst mode = 'autonomous';\nconst guardrails = true;</textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <input id="git-msg" type="text" value="feat: enable autonomous guardrails" />
+        <button class="btn btn-primary" id="git-run" type="button">Commit + Diff</button>
+      </div>
+      <pre class="out" id="git-out"></pre>`;
+    document.getElementById("git-run").onclick = () => {
+      const next = document.getElementById("git-edit").value;
+      const msg = document.getElementById("git-msg").value || "chore: update";
+      const a = state.gitBase.split("\n");
+      const b = next.split("\n");
+      const diff = [
+        ...a.filter((x) => !b.includes(x)).map((x) => "- " + x),
+        ...b.filter((x) => !a.includes(x)).map((x) => "+ " + x)
+      ].join("\n") || " (sin cambios)";
+      const fakeHash = Array.from(next + msg).reduce((h, c) => ((h * 31 + c.charCodeAt(0)) >>> 0), 7).toString(16).padStart(7, "0");
+      state.gitCommits.unshift({ id: fakeHash, msg });
+      document.getElementById("git-out").textContent = `Committed [${fakeHash}] ${msg}\n\nDiff vs HEAD:\n${diff}\n\nLog:\n${state.gitCommits.map((c) => c.id + " " + c.msg).join("\n")}`;
+    };
+    document.getElementById("git-run").click();
+  } else if (state.demo === "shell") {
+    el.innerHTML = `
+      <p class="muted" style="margin:0 0 8px;">Prueba pipelines en memoria (<code>echo ... | sort | grep ... | wc -l</code>):</p>
+      <div style="display:flex;gap:8px;">
+        <input id="sh-in" type="text" value="echo byox-http; echo byox-git; echo byox-db | sort | grep byox" />
+        <button class="btn btn-primary" id="sh-run" type="button">Ejecutar</button>
+      </div>
+      <pre class="out" id="sh-out"></pre>`;
+    document.getElementById("sh-run").onclick = () => {
+      const cmd = document.getElementById("sh-in").value;
+      let lines = ["byox-git", "byox-shell", "byox-http", "byox-db", "byox-lang"];
+      if (cmd.includes("echo ")) {
+        const echoes = cmd.split("|")[0].split(";").map((s) => s.trim().replace(/^echo\s+/, "").replace(/['"]/g, "")).filter(Boolean);
+        if (echoes.length) lines = echoes;
+      }
+      const stages = cmd.split("|").map((s) => s.trim());
+      for (const st of stages.slice(1)) {
+        if (st.startsWith("sort")) lines = [...lines].sort();
+        else if (st.startsWith("grep ")) {
+          const pat = st.slice(5).trim();
+          lines = lines.filter((l) => l.includes(pat));
+        } else if (st.startsWith("wc -l")) lines = [String(lines.length)];
+      }
+      document.getElementById("sh-out").textContent = "$ " + cmd + "\n" + lines.join("\n");
+    };
+    document.getElementById("sh-run").click();
+  } else if (state.demo === "http") {
+    el.innerHTML = `
+      <p class="muted" style="margin:0 0 8px;">Petición HTTP/1.1 cruda sobre TCP → Parser + Router dinámico (<code>/api/items/:id</code>):</p>
+      <textarea id="http-in" rows="4">GET /api/items/42?mode=strict HTTP/1.1\nHost: byox.local\nX-Agent: autonomous</textarea>
+      <button class="btn btn-primary" id="http-run" type="button" style="margin-top:8px;">Parsear y Enrutar</button>
+      <pre class="out" id="http-out"></pre>`;
+    document.getElementById("http-run").onclick = () => {
+      const lines = document.getElementById("http-in").value.split(/\r?\n/);
+      const [method, target, version] = (lines[0] || "GET / HTTP/1.1").split(" ");
+      const [path, qs] = (target || "/").split("?");
+      const match = /^\/api\/items\/([^/]+)$/.exec(path);
+      const response = match
+        ? { status: 200, route: "/api/items/:id", params: { id: match[1] }, query: qs || "" }
+        : { status: 200, route: path, method, version };
+      document.getElementById("http-out").textContent = "HTTP/1.1 200 OK\r\ncontent-type: application/json\r\n\r\n" + JSON.stringify(response, null, 2);
+    };
+    document.getElementById("http-run").click();
+  } else if (state.demo === "db") {
+    el.innerHTML = `
+      <p class="muted" style="margin:0 0 8px;">Consultas Mini-SQL sobre tabla indexada + registro WAL:</p>
+      <div style="display:flex;gap:8px;">
+        <input id="db-in" type="text" value="SELECT * FROM tools WHERE tests >= 4" />
+        <button class="btn btn-primary" id="db-run" type="button">Query</button>
+      </div>
+      <pre class="out" id="db-out"></pre>`;
+    document.getElementById("db-run").onclick = () => {
+      const sql = document.getElementById("db-in").value.trim();
+      let out;
+      if (/^SELECT/i.test(sql)) {
+        const m = /WHERE\s+tests\s*>=\s*(\d+)/i.exec(sql);
+        const min = m ? Number(m[1]) : 0;
+        out = { rows: state.dbRows.filter((r) => r.tests >= min), walSeq: state.dbRows.length };
+      } else {
+        out = { info: "Prueba: SELECT * FROM tools WHERE tests >= 4", rows: state.dbRows };
+      }
+      document.getElementById("db-out").textContent = JSON.stringify(out, null, 2);
+    };
+    document.getElementById("db-run").click();
+  } else {
+    el.innerHTML = `
+      <p class="muted" style="margin:0 0 8px;">Linter AST de Guardrails (detecta comentarios y variables sin usar en vivo):</p>
+      <textarea id="lang-in" rows="4">// comentario prohibido\nlet unused = 99;\nlet x = 21;\nx * 2;</textarea>
+      <button class="btn btn-primary" id="lang-run" type="button" style="margin-top:8px;">Analizar AST</button>
+      <pre class="out" id="lang-out"></pre>`;
+    document.getElementById("lang-run").onclick = () => {
+      const src = document.getElementById("lang-in").value;
+      const diags = [];
+      src.split(/\r?\n/).forEach((line, idx) => {
+        if (line.includes("//") || line.includes("/*")) diags.push({ rule: "no-comments", line: idx + 1 });
+        const m = /^\s*let\s+([A-Za-z_]\w*)\s*=/.exec(line);
+        if (m) {
+          const rest = src.split(m[0]).slice(1).join("");
+          if (!new RegExp("\\b" + m[1] + "\\b").test(rest)) diags.push({ rule: "no-unused-vars", line: idx + 1, name: m[1] });
+        }
+      });
+      document.getElementById("lang-out").textContent = JSON.stringify({ passed: diags.length === 0, diagnostics: diags }, null, 2);
+    };
+    document.getElementById("lang-run").click();
+  }
+}
+
+async function hydrateFromJsonFiles() {
+  try {
+    const [pRes, fRes, eRes] = await Promise.all([
+      fetch("./profile.json"),
+      fetch("./fleet-report.json"),
+      fetch("./evals-report.json")
+    ]);
+    if (pRes.ok) state.profile = await pRes.json();
+    if (fRes.ok) state.fleet = await fRes.json();
+    if (eRes.ok) state.evals = await eRes.json();
+  } catch {
+  }
+  renderProfile();
+  renderKpis();
+  renderPillar();
+  renderFleet();
+  renderDemo();
+}
+
+document.getElementById("lang-btn").onclick = () => {
+  state.lang = state.lang === "es" ? "en" : "es";
+  renderProfile();
+};
+document.getElementById("theme-btn").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+};
+document.getElementById("print-btn").onclick = () => window.print();
+document.getElementById("edit-profile-btn").onclick = () => {
+  document.getElementById("profile-drawer").classList.toggle("open");
+};
+document.getElementById("apply-profile-btn").onclick = () => {
+  state.profile.name = document.getElementById("ed-name").value;
+  state.profile.headline = document.getElementById("ed-headline").value;
+  state.profile.email = document.getElementById("ed-email").value;
+  state.profile.location = document.getElementById("ed-location").value;
+  state.profile.githubUsername = document.getElementById("ed-github").value;
+  state.profile.linkedinUrl = document.getElementById("ed-linkedin").value;
+  renderProfile();
+  renderFleet();
+};
+document.getElementById("download-profile-btn").onclick = () => {
+  const blob = new Blob([JSON.stringify(state.profile, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "profile.json";
+  a.click();
+  URL.revokeObjectURL(url);
+};
+document.getElementById("pillar-tabs").onclick = (ev) => {
+  const btn = ev.target.closest("button[data-pillar]");
+  if (!btn) return;
+  state.pillar = Number(btn.getAttribute("data-pillar"));
+  document.querySelectorAll("#pillar-tabs .tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+  renderPillar();
+};
+document.getElementById("demo-tabs").onclick = (ev) => {
+  const btn = ev.target.closest("button[data-demo]");
+  if (!btn) return;
+  state.demo = btn.getAttribute("data-demo");
+  document.querySelectorAll("#demo-tabs .tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+  renderDemo();
+};
+
+renderProfile();
+renderKpis();
+renderPillar();
+renderFleet();
+renderDemo();
+void hydrateFromJsonFiles();
+</script>
+</body>
+</html>

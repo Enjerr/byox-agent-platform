@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.*
+*.key
+*.pem
+evals/tmp/
+playwright-report/
+test-results/

@@ -1,0 +1,23 @@
+{
+  "name": "byox-agent-platform",
+  "version": "1.0.0",
+  "type": "module",
+  "private": false,
+  "description": "Autonomous Agent Infrastructure (Modular Boundaries, Feedback Loops, Agent Evals, Guardrails) + Public Interactive Curriculum",
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "guardrails": "node scripts/run-guardrails.ts",
+    "audit-fleet": "node src/cli/index.ts audit-fleet",
+    "run-evals": "node src/cli/index.ts run-evals",
+    "verify-ui": "node src/cli/index.ts verify-ui",
+    "test:e2e": "npx.cmd playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@typescript-eslint/eslint-plugin": "^8.24.0",
+    "@typescript-eslint/parser": "^8.24.0",
+    "eslint": "^9.20.0",
+    "husky": "^9.1.7",
+    "typescript": "^5.8.0"
+  }
+}

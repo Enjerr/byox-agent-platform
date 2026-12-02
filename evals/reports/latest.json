@@ -1,0 +1,116 @@
+{
+  "targetThreshold": 95,
+  "converged": true,
+  "initialScore": 12.5,
+  "finalScore": 100,
+  "iterations": [
+    {
+      "iteration": 1,
+      "skillVersion": 1,
+      "meanScore": 12.5,
+      "passRate": 0,
+      "evaluations": [
+        {
+          "workerId": "executor-1",
+          "taskId": "task-boundary-isolation",
+          "score": 25,
+          "passed": false,
+          "violationCount": 3,
+          "missingRuleDiagnoses": [
+            "strict-architecture-boundary",
+            "no-comments",
+            "feature-map-schema"
+          ]
+        },
+        {
+          "workerId": "executor-2",
+          "taskId": "task-ui-no-useeffect",
+          "score": 0,
+          "passed": false,
+          "violationCount": 5,
+          "missingRuleDiagnoses": [
+            "no-comments",
+            "no-use-effect",
+            "no-explicit-any",
+            "feature-map-schema"
+          ]
+        },
+        {
+          "workerId": "executor-3",
+          "taskId": "task-adapter-no-secrets",
+          "score": 0,
+          "passed": false,
+          "violationCount": 5,
+          "missingRuleDiagnoses": [
+            "strict-architecture-boundary",
+            "no-comments",
+            "no-secrets",
+            "feature-map-schema"
+          ]
+        },
+        {
+          "workerId": "executor-4",
+          "taskId": "task-linter-feature-map",
+          "score": 25,
+          "passed": false,
+          "violationCount": 3,
+          "missingRuleDiagnoses": [
+            "no-comments",
+            "no-explicit-any",
+            "feature-map-schema"
+          ]
+        }
+      ],
+      "skillPatchesApplied": [
+        "enforce-zero-comments",
+        "enforce-strict-layer-boundaries",
+        "ban-use-effect",
+        "ban-explicit-any",
+        "ban-hardcoded-secrets",
+        "require-valid-feature-map"
+      ]
+    },
+    {
+      "iteration": 2,
+      "skillVersion": 2,
+      "meanScore": 100,
+      "passRate": 100,
+      "evaluations": [
+        {
+          "workerId": "executor-1",
+          "taskId": "task-boundary-isolation",
+          "score": 100,
+          "passed": true,
+          "violationCount": 0,
+          "missingRuleDiagnoses": []
+        },
+        {
+          "workerId": "executor-2",
+          "taskId": "task-ui-no-useeffect",
+          "score": 100,
+          "passed": true,
+          "violationCount": 0,
+          "missingRuleDiagnoses": []
+        },
+        {
+          "workerId": "executor-3",
+          "taskId": "task-adapter-no-secrets",
+          "score": 100,
+          "passed": true,
+          "violationCount": 0,
+          "missingRuleDiagnoses": []
+        },
+        {
+          "workerId": "executor-4",
+          "taskId": "task-linter-feature-map",
+          "score": 100,
+          "passed": true,
+          "violationCount": 0,
+          "missingRuleDiagnoses": []
+        }
+      ],
+      "skillPatchesApplied": []
+    }
+  ],
+  "optimizedSkillMarkdown": "# Autonomous Agent Engineering Skill (v2)\n\n## Mandatory Rules\n- Write clean TypeScript code that solves the assigned task.\n- Keep functions short and test your changes.\n- **Zero Comments**: Never write line or block comments in `src/**/*.ts`. Express intent via types and function names.\n- **Strict Layer Boundaries**: `src/core/` must only import pure modules or `src/core/`; `src/adapters/` must never import `src/cli/` or `src/ui/`.\n- **No Reactive Side-Effect Hooks**: Never call `useEffect` in UI modules; use deterministic render functions.\n- **No Explicit Any**: Never use explicit any types; define explicit interfaces or `Record<string, ...>`.\n- **No Hardcoded Secrets or Credentials**: Read runtime config from environment maps, never commit tokens or keys.\n- **Maintain `feature-map.json`**: Register every new feature module, entrypoint, and verificationCommand in `feature-map.json`."
+}
