@@ -1,69 +1,149 @@
 {
   "name": "Enmanuel Jesús Ramos Rozalén",
   "headline": {
-    "es": "Software & Autonomous AI Systems Engineer",
-    "en": "Software & Autonomous AI Systems Engineer"
+    "es": "Ingeniero de Software Senior & Analista | Cloud, Automatización e IA",
+    "en": "Senior Software Engineer & Analyst | Cloud, Automation & Agentic AI"
   },
-  "location": "[Ciudad, País · Remoto]",
-  "email": "[tu-email@ejemplo.com]",
+  "location": "Aguadulce, Almería (04720)",
+  "phone": "660 805 150",
+  "email": "ramosrozalen@gmail.com",
   "githubUsername": "Enjerr",
-  "linkedinUrl": "https://www.linkedin.com/in/tu-perfil",
+  "linkedinUrl": "https://www.linkedin.com/in/jesús-ramos-rozalén-5948a5ba",
   "websiteUrl": "https://enjerr.github.io/byox-agent-platform/",
   "availability": {
-    "es": "Disponible para ingeniería de sistemas, tooling para desarrolladores e infraestructura de agentes autónomos",
-    "en": "Open to systems engineering, developer tooling, and autonomous agent infrastructure roles"
+    "es": "Disponible para ingeniería de software, arquitectura cloud, automatización e infraestructura de agentes autónomos",
+    "en": "Open to senior software engineering, cloud architecture, automation, and autonomous agent infrastructure roles"
   },
   "summary": {
-    "es": "Ingeniero enfocado en arquitectura modular orientada a agentes autónomos, herramientas genéricas de desarrollo desde cero (build-your-own-x) y sistemas verificables mediante Feedback Loops, Agent Evals automatizados y Hard Guardrails en CI/CD.",
-    "en": "Systems engineer focused on agent-oriented modular architectures, from-scratch developer tooling (build-your-own-x), and verifiable autonomy powered by Feedback Loops, automated Agent Evals, and CI/CD Hard Guardrails."
+    "es": "Ingeniero de Software y Consultor Tecnológico Senior con más de 12 años de experiencia (desde 2014) en consultoría tecnológica, análisis de datos y arquitecturas distribuidas de microservicios con ecosistema Spring (Spring Boot, Spring Cloud, Spring Batch, Spring Integration). Actualmente en Indra / Minsait liderando desarrollos backend de alta criticidad para grandes clientes del sector bancario, telecomunicaciones y sector público (CaixaBank, Banco Santander, Vodafone, Seguridad Social y Ministerio de Energía), procesos batch masivos, contenerización con Docker, entornos Cloud (GCP/AWS) e integración de flujos asistidos por agentes autónomos de IA en el ciclo de vida del software (SDLC). Amplia trayectoria actuando como nexo técnico y funcional entre negocio y desarrollo bajo marcos ágiles (Scrum), traduciendo requisitos complejos en soluciones escalables, seguras y trazables.",
+    "en": "Senior Software Engineer and Technology Consultant with 12+ years of experience (since 2014) in technology consulting, data analytics, and distributed microservice architectures with the Spring ecosystem (Spring Boot, Spring Cloud, Spring Batch, Spring Integration). Currently at Indra / Minsait leading mission-critical backend development for banking, telecom, and public-sector clients (CaixaBank, Banco Santander, Vodafone, Social Security, and Ministry of Energy), massive batch pipelines, Docker containerization, Cloud environments (GCP/AWS), and autonomous AI agent workflows across the SDLC under Scrum."
   },
   "skills": [
-    "TypeScript / Node.js 26",
-    "Autonomous Agent Infrastructure",
-    "Agent Evals (Coordinator / Executor / Evaluator)",
-    "Static Analysis & AST Linters",
-    "Content-Addressable Storage (SHA-256 / Zlib)",
-    "Raw TCP & HTTP/1.1 Protocol Engineering",
-    "Embedded SQL & WAL Crash Recovery",
-    "Playwright MCP & UI Feedback Loops",
-    "GitHub Actions & Pre-Commit Guardrails"
+    "Java (SE8 / SE21) & Spring Ecosystem",
+    "Spring Boot / Cloud / Batch / Integration",
+    "TypeScript / Node.js / React / Angular",
+    "Python / C# / Dart & Flutter",
+    "Docker / GCP / AWS",
+    "Oracle (PL/SQL) / MongoDB / SQL Server",
+    "Autonomous AI Agents & Agent Evals",
+    "Hard Guardrails & Playwright MCP",
+    "MongoDB SI Architect Certified (2024)",
+    "Git / Bitbucket / Maven / JUnit / Scrum"
+  ],
+  "stackCategories": [
+    {
+      "area": { "es": "Backend y Microservicios", "en": "Backend & Microservices" },
+      "items": "Java (SE8 / SE21), Spring Boot, Spring Cloud, Spring Batch, Spring Integration, Spring DI, Hibernate/JPA, Python, C#, PHP, APIs REST."
+    },
+    {
+      "area": { "es": "Frontend y Movilidad", "en": "Frontend & Mobile" },
+      "items": "React JS, Angular, Node.js, JavaScript / TypeScript, HTML5, CSS3, Dart / Flutter."
+    },
+    {
+      "area": { "es": "Cloud, Contenedores e IA", "en": "Cloud, Containers & AI" },
+      "items": "Docker, Google Cloud Platform (GCP), AWS, Machine Learning, flujos asistidos por LLMs y agentes autónomos (Copilot, Agent Evals, Guardrails, Playwright MCP)."
+    },
+    {
+      "area": { "es": "Bases de Datos y Datos", "en": "Databases & Data" },
+      "items": "Oracle (PL/SQL), MongoDB (NoSQL), SQL Server, MySQL, Big Data & Analytics, Power BI, R."
+    },
+    {
+      "area": { "es": "DevOps y Certificaciones", "en": "DevOps & Certifications" },
+      "items": "MongoDB SI Architect Certified (2024), Git, Bitbucket, Maven, JUnit, Bash, Scrum y seguridad de la información."
+    }
   ],
   "experience": [
     {
       "role": {
-        "es": "Arquitecto Principal — Ecosistema BYOX & Autonomous Agent Platform",
-        "en": "Lead Systems Architect — BYOX Ecosystem & Autonomous Agent Platform"
+        "es": "Consultor Tecnológico / Desarrollador Senior",
+        "en": "Technology Consultant / Senior Developer"
       },
-      "org": "Proyecto Estrella Open Source (6 Repositorios)",
-      "period": "2026 — Presente",
+      "org": "Indra / Minsait",
+      "period": "04/2022 — Actualidad",
       "highlights": {
         "es": [
-          "Diseñé e implementé 5 herramientas genéricas desde cero (Git, Shell, HTTP/1.1 sobre TCP puro, SQL DB con WAL y Lenguaje/Linter AST) en repositorios aislados con fronteras estrictas core -> adapters -> ui/cli.",
-          "Construí un pipeline Agent Evals (Coordinador -> Ejecutores paralelos -> Evaluador) que elevó automáticamente la tasa de cumplimiento de 12.5/100 (v1) a 100/100 (v2) en 2 iteraciones.",
-          "Implementé Hard Guardrails con 0 violaciones en los 6 repos: cero comentarios en src/, cero useEffect/any/eval, escáner de credenciales, FEATURE_MAP.md y verificación automática de UI."
+          "Arquitectura de microservicios y procesos batch críticos: Diseño, desarrollo y evolución de software empresarial y bancario de alta criticidad para clientes referentes como CaixaBank, Banco Santander, Vodafone, Seguridad Social y Ministerio de Energía, empleando Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Hibernate/JPA y bases de datos Oracle (PL/SQL) y MongoDB.",
+          "Integración de Agentes de IA, Cloud y DevOps: Implementación de flujos de desarrollo asistidos por agentes autónomos de IA (Copilot, asistentes IA) en el SDLC, contenerización con Docker, despliegue en Google Cloud Platform (GCP) y AWS, control de versiones y pruebas unitarias con JUnit.",
+          "Interlocución con cliente y liderazgo ágil: Toma directa de requisitos funcionales y técnicos con stakeholders públicos y privados, evaluación de impacto en subsistemas interconectados, documentación de patrones reutilizables y coordinación operativa bajo metodología Scrum."
         ],
         "en": [
-          "Architected and built 5 from-scratch generic developer tools (Git, Shell, raw TCP HTTP/1.1, SQL DB with WAL, and Language/AST Linter) across isolated repositories with strict core -> adapters -> ui/cli boundaries.",
-          "Built an automated Agent Evals pipeline (Coordinator -> Parallel Executors -> Evaluator) raising compliance scores from 12.5/100 (v1) to 100/100 (v2) in 2 iterations.",
-          "Enforced Hard Guardrails with 0 violations across all 6 repos: zero comments in src/, zero useEffect/any/eval, secret scanning, FEATURE_MAP.md, and automated UI verification."
+          "Microservice architecture & mission-critical batch processing: Design and evolution of enterprise and banking software for CaixaBank, Banco Santander, Vodafone, Social Security, and Ministry of Energy using Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Hibernate/JPA, Oracle (PL/SQL), and MongoDB.",
+          "AI Agents, Cloud & DevOps integration: Autonomous AI agent-assisted SDLC workflows (Copilot, AI assistants), Docker containerization, deployments on Google Cloud Platform (GCP) and AWS, version control, and JUnit testing.",
+          "Client stakeholder leadership & Scrum: Direct functional/technical requirement gathering across public and private stakeholders, cross-system impact analysis, reusable pattern documentation, and agile coordination."
         ]
       }
     },
     {
       "role": {
-        "es": "[Tu Puesto Anterior — Ej. Senior Backend / Platform Engineer]",
-        "en": "[Your Previous Role — e.g. Senior Backend / Platform Engineer]"
+        "es": "Arquitecto Principal — Ecosistema BYOX & Autonomous Agent Platform",
+        "en": "Lead Architect — BYOX Ecosystem & Autonomous Agent Platform"
       },
-      "org": "[Empresa / Organización]",
-      "period": "[Año Inicio — Año Fin]",
+      "org": "Proyecto Open Source (6 Repositorios GitHub)",
+      "period": "2026 — Actualidad",
       "highlights": {
         "es": [
-          "[Logro cuantificable 1: ej. Reducción del 45% en tiempo de CI mediante módulos desacoplados y pruebas de integración automáticas.]",
-          "[Logro cuantificable 2: ej. Diseño de APIs y pipelines de observabilidad con latencia p99 < 25 ms.]"
+          "5 herramientas genéricas desde cero en TypeScript/Node 26 (byox-git, byox-shell, byox-http sobre TCP puro, byox-db con WAL y byox-lang con linter AST) en repositorios independientes con fronteras estrictas core -> adapters -> ui/cli.",
+          "Pipeline Agent Evals (Coordinador -> Ejecutores en paralelo -> Evaluador) optimizando automáticamente SKILL.md de 12.5/100 a 100/100 en 2 iteraciones.",
+          "Hard Guardrails con 24/24 tests pasando y 0 violaciones: cero comentarios en src/, cero useEffect/any/eval, escáner de credenciales, FEATURE_MAP.md y verificación automática de UI."
         ],
         "en": [
-          "[Measurable achievement 1: e.g. Reduced CI time by 45% via decoupled modules and automated integration tests.]",
-          "[Measurable achievement 2: e.g. Designed APIs and observability pipelines with p99 latency < 25 ms.]"
+          "5 from-scratch generic tools in TypeScript/Node 26 (byox-git, byox-shell, raw TCP byox-http, WAL-backed byox-db, and AST-linted byox-lang) across independent repos with strict core -> adapters -> ui/cli boundaries.",
+          "Automated Agent Evals pipeline (Coordinator -> Parallel Executors -> Evaluator) raising SKILL.md compliance from 12.5/100 to 100/100 in 2 iterations.",
+          "Hard Guardrails with 24/24 passing tests and 0 violations: zero comments in src/, zero useEffect/any/eval, secret scanning, FEATURE_MAP.md, and automated UI verification."
+        ]
+      }
+    },
+    {
+      "role": {
+        "es": "Desarrollador / Analista Funcional",
+        "en": "Developer / Functional Analyst"
+      },
+      "org": "Tecnologías Plexus",
+      "period": "04/2021 — 04/2022",
+      "highlights": {
+        "es": [
+          "Consultoría financiera (ABANCA): Desarrollo, análisis de datos y diseño funcional en Medios de Pago, liderando la migración de lógica de negocio desde sistemas heredados PL/I hacia arquitecturas orientadas a servicios en Java, Spring DI, Spring Test e Hibernate/JPA.",
+          "Seguridad y calidad del software: Implementación de estándares de criptografía, seguridad de la información y optimización de consultas y procedimientos almacenados sobre Oracle (PL/SQL)."
+        ],
+        "en": [
+          "Financial consulting (ABANCA): Development, data analysis, and functional design in Payment Systems, leading business-logic migration from legacy PL/I systems to service-oriented Java, Spring DI, Spring Test, and Hibernate/JPA architectures.",
+          "Software security & quality: Implemented cryptography standards, information security controls, and Oracle (PL/SQL) query and stored-procedure optimization."
+        ]
+      }
+    },
+    {
+      "role": {
+        "es": "Consultor Tecnológico / Desarrollador",
+        "en": "Technology Consultant / Developer"
+      },
+      "org": "Viewnext (an IBM Subsidiary)",
+      "period": "01/2019 — 04/2021",
+      "highlights": {
+        "es": [
+          "Ingeniería de microservicios bancarios (BCC - Cajamar): Desarrollo y mantenimiento evolutivo de ecosistemas distribuidos financieros con Java, Spring Framework, Spring Batch, Spring Integration y arquitectura de bases de datos SQL y NoSQL (MongoDB).",
+          "Prácticas DevOps y automatización: Gestión de ciclos de integración continua, control de versiones y automatización de despliegues mediante Git, Bitbucket, Maven y scripting en Bash."
+        ],
+        "en": [
+          "Banking microservice engineering (BCC - Cajamar): Development and evolution of distributed financial ecosystems with Java, Spring Framework, Spring Batch, Spring Integration, and SQL/NoSQL (MongoDB) architectures.",
+          "DevOps & automation: Continuous integration lifecycle management, version control, and deployment automation using Git, Bitbucket, Maven, and Bash scripting."
+        ]
+      }
+    },
+    {
+      "role": {
+        "es": "Consultor Funcional y Analítica de Datos",
+        "en": "Functional Consultant & Data Analytics"
+      },
+      "org": "Cajamar (Banco de Crédito Cooperativo)",
+      "period": "06/2014 — 01/2019",
+      "highlights": {
+        "es": [
+          "Big Data, Analítica y Consultoría Estratégica: Análisis multidimensional de datos masivos sin filtrar, depuración de duplicados e inconsistencias e identificación de patrones y tendencias mediante Python, Oracle PL/SQL, Power BI y Excel avanzado.",
+          "Comunicación con stakeholders: Traducción de hallazgos técnicos e insights analíticos a perfiles de negocio no técnicos para fundamentar la toma de decisiones estratégicas."
+        ],
+        "en": [
+          "Big Data, Analytics & Strategic Consulting: Multidimensional analysis of unfiltered massive datasets, deduplication, and pattern discovery using Python, Oracle PL/SQL, Power BI, and advanced Excel.",
+          "Stakeholder communication: Translated technical findings and analytical insights for non-technical business leaders to drive strategic decision-making."
         ]
       }
     }
@@ -71,11 +151,27 @@
   "education": [
     {
       "degree": {
-        "es": "[Tu Titulación — Ej. Grado en Ingeniería Informática / Ciencias de la Computación]",
-        "en": "[Your Degree — e.g. B.Sc. in Computer Science / Software Engineering]"
+        "es": "Grado en Ingeniería en Inteligencia Artificial",
+        "en": "B.Sc. in Artificial Intelligence Engineering"
       },
-      "institution": "[Universidad / Centro]",
-      "period": "[Año — Año]"
+      "institution": "En curso",
+      "period": "Actualidad"
+    },
+    {
+      "degree": {
+        "es": "Técnico Superior en Sistemas Electrotécnicos y Automatizados (Programación)",
+        "en": "Higher Technician in Electrotechnical & Automated Systems (Programming)"
+      },
+      "institution": "I.E.S. Alhamilla (Almería)",
+      "period": "Titulado"
+    },
+    {
+      "degree": {
+        "es": "Formación Especializada Continua",
+        "en": "Continuous Specialized Training"
+      },
+      "institution": "Arquitectura de Microservicios (Spring, Spring Batch, Spring Cloud), Asistentes IA y GitHub Copilot, Desarrollo Multiplataforma con Flutter (400h) y Seguridad de la Información",
+      "period": "Continua"
     }
   ]
 }

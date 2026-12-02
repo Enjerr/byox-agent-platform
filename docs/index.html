@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Interactive Engineering Curriculum — BYOX &amp; Autonomous Agent Infrastructure</title>
+<title>Enmanuel Jesús Ramos Rozalén — Curriculum &amp; BYOX Autonomous Agent Infrastructure</title>
 <style>
   :root {
     --bg: #070b14;
@@ -62,7 +62,7 @@
   .btn:hover { border-color: var(--accent); }
   .btn-primary { background: var(--accent); color: #06101c; border-color: transparent; }
   .hero {
-    display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px;
+    display: grid; grid-template-columns: 1.8fr 1fr; gap: 20px;
     background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
   }
   @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
@@ -71,7 +71,7 @@
   h3 { margin: 0 0 6px; font-size: 16px; }
   .muted { color: var(--muted); }
   .meta-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 10px 0 14px; }
-  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; align-content: start; }
   .kpi {
     background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
   }
@@ -134,20 +134,21 @@
 
   <section class="hero">
     <div>
-      <h1 id="cv-name">[Tu Nombre Completo]</h1>
+      <h1 id="cv-name">Enmanuel Jesús Ramos Rozalén</h1>
       <div id="cv-headline" style="font-size:17px;color:var(--accent);font-weight:600;"></div>
       <div class="meta-row" id="cv-meta"></div>
-      <p id="cv-summary" style="margin:0 0 12px;"></p>
+      <p id="cv-summary" style="margin:0 0 12px;font-size:14px;"></p>
       <div id="cv-skills"></div>
     </div>
     <div class="kpi-grid" id="kpi-grid"></div>
   </section>
 
   <section id="profile-drawer" class="drawer no-print">
-    <h3 data-i18n="editorTitle">Personalizar datos del Currículum (editable en vivo + exportable a profile.json)</h3>
+    <h3>Personalizar datos del Currículum (editable en vivo + exportable a profile.json)</h3>
     <div class="grid-3" style="margin-top:10px;">
       <div><label class="muted" style="font-size:12px;">Nombre</label><input id="ed-name" type="text" /></div>
       <div><label class="muted" style="font-size:12px;">Rol / Titular</label><input id="ed-headline" type="text" /></div>
+      <div><label class="muted" style="font-size:12px;">Teléfono</label><input id="ed-phone" type="text" /></div>
       <div><label class="muted" style="font-size:12px;">Email</label><input id="ed-email" type="text" /></div>
       <div><label class="muted" style="font-size:12px;">Ubicación</label><input id="ed-location" type="text" /></div>
       <div><label class="muted" style="font-size:12px;">Usuario GitHub</label><input id="ed-github" type="text" /></div>
@@ -159,7 +160,13 @@
     </div>
   </section>
 
-  <h2 id="sec-arch">1. Infraestructura Autónoma Estilo SpaceX (4 Pilares Verificables)</h2>
+  <h2 id="sec-exp">1. Experiencia Profesional &amp; Formación Académica</h2>
+  <div class="grid-2" id="exp-grid"></div>
+
+  <h2 id="sec-stack">2. Stack Tecnológico y Certificaciones</h2>
+  <div class="grid-3" id="stack-grid"></div>
+
+  <h2 id="sec-arch">3. Infraestructura Autónoma Estilo SpaceX (4 Pilares Verificables)</h2>
   <div class="tabs no-print" id="pillar-tabs">
     <button class="tab-btn active" data-pillar="0" type="button">Arquitectura Modular</button>
     <button class="tab-btn" data-pillar="1" type="button">Feedback Loop + Feature Map</button>
@@ -168,10 +175,10 @@
   </div>
   <div class="card" id="pillar-panel"></div>
 
-  <h2 id="sec-fleet">2. Flota Modular Build-Your-Own-X (6 Repositorios Git Independientes)</h2>
+  <h2 id="sec-fleet">4. Flota Modular Build-Your-Own-X (6 Repositorios GitHub Públicos)</h2>
   <div class="grid-3" id="fleet-grid"></div>
 
-  <h2 id="sec-playground" class="no-print">3. Laboratorio Interactivo en Vivo (Prueba los 5 Motores desde el Navegador)</h2>
+  <h2 id="sec-playground" class="no-print">5. Laboratorio Interactivo en Vivo (Prueba los 5 Motores desde el Navegador)</h2>
   <div class="card no-print">
     <div class="tabs" id="demo-tabs">
       <button class="tab-btn active" data-demo="git" type="button">byox-git</button>
@@ -182,57 +189,139 @@
     </div>
     <div id="demo-container"></div>
   </div>
-
-  <h2 id="sec-exp">4. Experiencia &amp; Formación</h2>
-  <div class="grid-2" id="exp-grid"></div>
 </div>
 
 <script>
 const FALLBACK_PROFILE = {
   name: "Enmanuel Jesús Ramos Rozalén",
-  headline: { es: "Software & Autonomous AI Systems Engineer", en: "Software & Autonomous AI Systems Engineer" },
-  location: "[Ciudad, País · Remoto]",
-  email: "[tu-email@ejemplo.com]",
+  headline: {
+    es: "Ingeniero de Software Senior & Analista | Cloud, Automatización e IA",
+    en: "Senior Software Engineer & Analyst | Cloud, Automation & Agentic AI"
+  },
+  location: "Aguadulce, Almería (04720)",
+  phone: "660 805 150",
+  email: "ramosrozalen@gmail.com",
   githubUsername: "Enjerr",
-  linkedinUrl: "https://www.linkedin.com/in/tu-perfil",
+  linkedinUrl: "https://www.linkedin.com/in/jesús-ramos-rozalén-5948a5ba",
   summary: {
-    es: "Ingeniero enfocado en arquitectura modular orientada a agentes autónomos, herramientas genéricas de desarrollo desde cero (build-your-own-x) y sistemas verificables mediante Feedback Loops, Agent Evals automatizados y Hard Guardrails en CI/CD.",
-    en: "Systems engineer focused on agent-oriented modular architectures, from-scratch developer tooling (build-your-own-x), and verifiable autonomy powered by Feedback Loops, automated Agent Evals, and CI/CD Hard Guardrails."
+    es: "Ingeniero de Software y Consultor Tecnológico Senior con más de 12 años de experiencia (desde 2014) en consultoría tecnológica, análisis de datos y arquitecturas distribuidas de microservicios con ecosistema Spring (Spring Boot, Spring Cloud, Spring Batch, Spring Integration). Actualmente en Indra / Minsait liderando desarrollos backend de alta criticidad para grandes clientes del sector bancario, telecomunicaciones y sector público (CaixaBank, Banco Santander, Vodafone, Seguridad Social y Ministerio de Energía), procesos batch masivos, contenerización con Docker, entornos Cloud (GCP/AWS) e integración de flujos asistidos por agentes autónomos de IA en el SDLC bajo Scrum.",
+    en: "Senior Software Engineer and Technology Consultant with 12+ years of experience (since 2014) in technology consulting, data analytics, and distributed microservice architectures with the Spring ecosystem. Currently at Indra / Minsait leading mission-critical backend systems for CaixaBank, Banco Santander, Vodafone, Social Security, and Ministry of Energy, massive batch pipelines, Docker, GCP/AWS, and autonomous AI agent SDLC workflows under Scrum."
   },
   skills: [
-    "TypeScript / Node.js 26",
-    "Autonomous Agent Infrastructure",
-    "Agent Evals (Coordinator / Executor / Evaluator)",
-    "Static Analysis & AST Linters",
-    "SHA-256 Content-Addressable VCS",
-    "Raw TCP HTTP/1.1 Server",
-    "Embedded SQL + WAL",
-    "Playwright MCP & CI Guardrails"
+    "Java (SE8 / SE21) & Spring Ecosystem",
+    "Spring Boot / Cloud / Batch / Integration",
+    "TypeScript / Node.js / React / Angular",
+    "Python / C# / Dart & Flutter",
+    "Docker / GCP / AWS",
+    "Oracle (PL/SQL) / MongoDB / SQL Server",
+    "Autonomous AI Agents & Agent Evals",
+    "Hard Guardrails & Playwright MCP",
+    "MongoDB SI Architect Certified (2024)",
+    "Git / Bitbucket / Maven / JUnit / Scrum"
+  ],
+  stackCategories: [
+    { area: { es: "Backend y Microservicios", en: "Backend & Microservices" }, items: "Java (SE8 / SE21), Spring Boot, Spring Cloud, Spring Batch, Spring Integration, Spring DI, Hibernate/JPA, Python, C#, PHP, APIs REST." },
+    { area: { es: "Frontend y Movilidad", en: "Frontend & Mobile" }, items: "React JS, Angular, Node.js, JavaScript / TypeScript, HTML5, CSS3, Dart / Flutter." },
+    { area: { es: "Cloud, Contenedores e IA", en: "Cloud, Containers & AI" }, items: "Docker, Google Cloud Platform (GCP), AWS, Machine Learning, flujos asistidos por LLMs y agentes autónomos (Copilot, Agent Evals, Guardrails, Playwright MCP)." },
+    { area: { es: "Bases de Datos y Datos", en: "Databases & Data" }, items: "Oracle (PL/SQL), MongoDB (NoSQL), SQL Server, MySQL, Big Data & Analytics, Power BI, R." },
+    { area: { es: "DevOps y Certificaciones", en: "DevOps & Certifications" }, items: "MongoDB SI Architect Certified (2024), Git, Bitbucket, Maven, JUnit, Bash, Scrum y seguridad de la información." }
   ],
   experience: [
     {
-      role: { es: "Arquitecto Principal — Ecosistema BYOX & Autonomous Agent Platform", en: "Lead Systems Architect — BYOX Ecosystem & Autonomous Agent Platform" },
-      org: "Proyecto Estrella Open Source (6 Repositorios)",
-      period: "2026 — Presente",
+      role: { es: "Consultor Tecnológico / Desarrollador Senior", en: "Technology Consultant / Senior Developer" },
+      org: "Indra / Minsait",
+      period: "04/2022 — Actualidad",
       highlights: {
         es: [
-          "5 herramientas genéricas desde cero (Git, Shell, HTTP/1.1 sobre TCP puro, SQL DB con WAL y Lenguaje/Linter AST) en repositorios independientes.",
-          "Pipeline Agent Evals (Coordinador -> Ejecutores paralelos -> Evaluador) optimizando Skills de 12.5/100 a 100/100 en 2 iteraciones.",
-          "Hard Guardrails con 0 violaciones: cero comentarios en src/, cero useEffect/any/eval, fronteras estrictas y escáner de secretos."
+          "Arquitectura de microservicios y procesos batch críticos para CaixaBank, Banco Santander, Vodafone, Seguridad Social y Ministerio de Energía con Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Hibernate/JPA, Oracle (PL/SQL) y MongoDB.",
+          "Integración de Agentes de IA, Cloud y DevOps: flujos asistidos por agentes autónomos de IA en el SDLC, Docker, GCP, AWS y pruebas unitarias con JUnit.",
+          "Interlocución directa con stakeholders públicos y privados, evaluación de impacto, documentación de patrones reutilizables y coordinación bajo Scrum."
         ],
         en: [
-          "5 from-scratch generic developer tools (Git, Shell, raw TCP HTTP/1.1, SQL DB with WAL, and Language/AST Linter) in independent repositories.",
-          "Agent Evals pipeline (Coordinator -> Parallel Executors -> Evaluator) optimizing Skills from 12.5/100 to 100/100 in 2 iterations.",
-          "Hard Guardrails with 0 violations: zero comments in src/, zero useEffect/any/eval, strict boundaries, and secret scanning."
+          "Mission-critical microservices and batch pipelines for CaixaBank, Banco Santander, Vodafone, Social Security, and Ministry of Energy with Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Hibernate/JPA, Oracle (PL/SQL), and MongoDB.",
+          "AI Agents, Cloud & DevOps: autonomous AI agent workflows across the SDLC, Docker, GCP, AWS, and JUnit testing.",
+          "Direct stakeholder leadership, cross-system impact analysis, reusable patterns, and Scrum delivery."
+        ]
+      }
+    },
+    {
+      role: { es: "Arquitecto Principal — Ecosistema BYOX & Autonomous Agent Platform", en: "Lead Architect — BYOX Ecosystem & Autonomous Agent Platform" },
+      org: "Proyecto Open Source (6 Repositorios GitHub)",
+      period: "2026 — Actualidad",
+      highlights: {
+        es: [
+          "5 herramientas genéricas desde cero en TypeScript/Node 26 (byox-git, byox-shell, byox-http sobre TCP puro, byox-db con WAL y byox-lang con linter AST) en repositorios aislados.",
+          "Pipeline Agent Evals (Coordinador -> Ejecutores en paralelo -> Evaluador) optimizando SKILL.md de 12.5/100 a 100/100 en 2 iteraciones.",
+          "Hard Guardrails con 24/24 tests pasando y 0 violaciones: cero comentarios en src/, cero useEffect/any/eval, escáner de secretos y FEATURE_MAP.md."
+        ],
+        en: [
+          "5 from-scratch generic tools in TypeScript/Node 26 (byox-git, byox-shell, raw TCP byox-http, WAL byox-db, AST-linted byox-lang) in isolated repositories.",
+          "Agent Evals pipeline (Coordinator -> Parallel Executors -> Evaluator) optimizing SKILL.md from 12.5/100 to 100/100 in 2 iterations.",
+          "Hard Guardrails with 24/24 passing tests and 0 violations: zero comments in src/, zero useEffect/any/eval, secret scanning, and FEATURE_MAP.md."
+        ]
+      }
+    },
+    {
+      role: { es: "Desarrollador / Analista Funcional", en: "Developer / Functional Analyst" },
+      org: "Tecnologías Plexus",
+      period: "04/2021 — 04/2022",
+      highlights: {
+        es: [
+          "Consultoría financiera (ABANCA) en Medios de Pago: migración de lógica de negocio desde sistemas heredados PL/I hacia Java, Spring DI, Spring Test e Hibernate/JPA.",
+          "Implementación de estándares de criptografía, seguridad de la información y optimización sobre Oracle (PL/SQL)."
+        ],
+        en: [
+          "Financial consulting (ABANCA) in Payment Systems: migrating business logic from legacy PL/I to Java, Spring DI, Spring Test, and Hibernate/JPA.",
+          "Implemented cryptography standards, information security controls, and Oracle (PL/SQL) optimization."
+        ]
+      }
+    },
+    {
+      role: { es: "Consultor Tecnológico / Desarrollador", en: "Technology Consultant / Developer" },
+      org: "Viewnext (an IBM Subsidiary)",
+      period: "01/2019 — 04/2021",
+      highlights: {
+        es: [
+          "Ingeniería de microservicios bancarios (BCC - Cajamar) con Java, Spring Framework, Spring Batch, Spring Integration, SQL y MongoDB.",
+          "Prácticas DevOps y automatización con Git, Bitbucket, Maven y scripting en Bash."
+        ],
+        en: [
+          "Banking microservice engineering (BCC - Cajamar) with Java, Spring Framework, Spring Batch, Spring Integration, SQL, and MongoDB.",
+          "DevOps CI/CD and deployment automation with Git, Bitbucket, Maven, and Bash scripting."
+        ]
+      }
+    },
+    {
+      role: { es: "Consultor Funcional y Analítica de Datos", en: "Functional Consultant & Data Analytics" },
+      org: "Cajamar (Banco de Crédito Cooperativo)",
+      period: "06/2014 — 01/2019",
+      highlights: {
+        es: [
+          "Big Data, Analítica y Consultoría Estratégica: análisis multidimensional de datos masivos y depuración con Python, Oracle PL/SQL, Power BI y Excel avanzado.",
+          "Traducción de hallazgos técnicos e insights analíticos a perfiles de negocio para decisiones estratégicas."
+        ],
+        en: [
+          "Big Data & Strategic Analytics: multidimensional analysis and data cleansing using Python, Oracle PL/SQL, Power BI, and advanced Excel.",
+          "Translated technical findings and analytical insights into strategic business recommendations."
         ]
       }
     }
   ],
   education: [
     {
-      degree: { es: "[Tu Titulación — Ej. Grado en Ingeniería Informática]", en: "[Your Degree — e.g. B.Sc. in Computer Science]" },
-      institution: "[Universidad / Centro]",
-      period: "[Año — Año]"
+      degree: { es: "Grado en Ingeniería en Inteligencia Artificial", en: "B.Sc. in Artificial Intelligence Engineering" },
+      institution: "En curso",
+      period: "Actualidad"
+    },
+    {
+      degree: { es: "Técnico Superior en Sistemas Electrotécnicos y Automatizados (Programación)", en: "Higher Technician in Electrotechnical & Automated Systems (Programming)" },
+      institution: "I.E.S. Alhamilla (Almería)",
+      period: "Titulado"
+    },
+    {
+      degree: { es: "Formación Especializada Continua", en: "Continuous Specialized Training" },
+      institution: "Microservicios Spring/Batch/Cloud, Asistentes IA y GitHub Copilot, Flutter (400h) y Seguridad de la Información",
+      period: "Continua"
     }
   ]
 };
@@ -243,12 +332,12 @@ const FALLBACK_FLEET = {
   totalTestsPassing: 24,
   totalViolations: 0,
   repos: [
-    { name: "byox-git", role: "Content-Addressable VCS", description: "SHA-256 object store, zlib compression, LCS unified diff, branching & checkout.", tests: { passedTests: 5, totalTests: 5 }, audit: { passed: true, filesScanned: 24, totalViolations: 0 }, hasPreCommitHook: true, hasCiWorkflow: true, hasMcpConfig: true, hasFeatureMap: true },
-    { name: "byox-shell", role: "Shell & Pipeline Engine", description: "Tokenizer, AST parser, pipes, redirection, env interpolation & sandboxed FS.", tests: { passedTests: 4, totalTests: 4 }, audit: { passed: true, filesScanned: 22, totalViolations: 0 }, hasPreCommitHook: true, hasCiWorkflow: true, hasMcpConfig: true, hasFeatureMap: true },
-    { name: "byox-http", role: "Raw TCP HTTP/1.1 Server", description: "HTTP/1.1 parser/serializer, dynamic router, middleware chain over raw node:net.", tests: { passedTests: 3, totalTests: 3 }, audit: { passed: true, filesScanned: 22, totalViolations: 0 }, hasPreCommitHook: true, hasCiWorkflow: true, hasMcpConfig: true, hasFeatureMap: true },
-    { name: "byox-db", role: "Embedded SQL & WAL DB", description: "Mini-SQL parser, sorted primary-key index, atomic transactions & WAL crash recovery.", tests: { passedTests: 4, totalTests: 4 }, audit: { passed: true, filesScanned: 24, totalViolations: 0 }, hasPreCommitHook: true, hasCiWorkflow: true, hasMcpConfig: true, hasFeatureMap: true },
-    { name: "byox-lang", role: "Language & AST Linter", description: "Pratt parser, closure interpreter & static AST guardrail linter.", tests: { passedTests: 3, totalTests: 3 }, audit: { passed: true, filesScanned: 24, totalViolations: 0 }, hasPreCommitHook: true, hasCiWorkflow: true, hasMcpConfig: true, hasFeatureMap: true },
-    { name: "byox-agent-platform", role: "Agent Infra & Curriculum", description: "Hard Guardrails scanner, Coordinator-Executor-Evaluator Skill optimizer & Public CV.", tests: { passedTests: 5, totalTests: 5 }, audit: { passed: true, filesScanned: 38, totalViolations: 0 }, hasPreCommitHook: true, hasCiWorkflow: true, hasMcpConfig: true, hasFeatureMap: true }
+    { name: "byox-git", role: "Content-Addressable VCS", description: "SHA-256 object store, zlib compression, LCS unified diff, branching & checkout.", tests: { passedTests: 5, totalTests: 5 }, audit: { passed: true, filesScanned: 24, totalViolations: 0 } },
+    { name: "byox-shell", role: "Shell & Pipeline Engine", description: "Tokenizer, AST parser, pipes, redirection, env interpolation & sandboxed FS.", tests: { passedTests: 4, totalTests: 4 }, audit: { passed: true, filesScanned: 22, totalViolations: 0 } },
+    { name: "byox-http", role: "Raw TCP HTTP/1.1 Server", description: "HTTP/1.1 parser/serializer, dynamic router, middleware chain over raw node:net.", tests: { passedTests: 3, totalTests: 3 }, audit: { passed: true, filesScanned: 22, totalViolations: 0 } },
+    { name: "byox-db", role: "Embedded SQL & WAL DB", description: "Mini-SQL parser, sorted primary-key index, atomic transactions & WAL crash recovery.", tests: { passedTests: 4, totalTests: 4 }, audit: { passed: true, filesScanned: 24, totalViolations: 0 } },
+    { name: "byox-lang", role: "Language & AST Linter", description: "Pratt parser, closure interpreter & static AST guardrail linter.", tests: { passedTests: 3, totalTests: 3 }, audit: { passed: true, filesScanned: 24, totalViolations: 0 } },
+    { name: "byox-agent-platform", role: "Agent Infra & Curriculum", description: "Hard Guardrails scanner, Coordinator-Executor-Evaluator Skill optimizer & Public CV.", tests: { passedTests: 5, totalTests: 5 }, audit: { passed: true, filesScanned: 40, totalViolations: 0 } }
   ]
 };
 
@@ -292,16 +381,21 @@ function renderProfile() {
   const ghHref = p.githubUsername && p.githubUsername !== "YOUR_GITHUB_USERNAME"
     ? `https://github.com/${encodeURIComponent(p.githubUsername)}`
     : "#sec-fleet";
+  const liHref = p.linkedinUrl.startsWith("http") ? p.linkedinUrl : `https://${p.linkedinUrl}`;
+  const phoneHtml = p.phone ? `<span>📞 <a href="tel:${esc(p.phone.replace(/\s+/g, ""))}">${esc(p.phone)}</a></span>` : "";
+
   document.getElementById("cv-meta").innerHTML = `
     <span>📍 ${esc(p.location)}</span>
+    ${phoneHtml}
     <span>✉️ <a href="mailto:${esc(p.email)}">${esc(p.email)}</a></span>
     <span>🐙 <a href="${ghHref}" target="_blank" rel="noopener">github.com/${esc(p.githubUsername)}</a></span>
-    <span>🔗 <a href="${esc(p.linkedinUrl)}" target="_blank" rel="noopener">LinkedIn</a></span>
+    <span>🔗 <a href="${esc(liHref)}" target="_blank" rel="noopener">LinkedIn</a></span>
   `;
   document.getElementById("cv-skills").innerHTML = p.skills.map((s) => `<span class="pill">${esc(s)}</span>`).join("");
 
   document.getElementById("ed-name").value = p.name;
   document.getElementById("ed-headline").value = typeof p.headline === "string" ? p.headline : p.headline[l];
+  document.getElementById("ed-phone").value = p.phone || "";
   document.getElementById("ed-email").value = p.email;
   document.getElementById("ed-location").value = p.location;
   document.getElementById("ed-github").value = p.githubUsername;
@@ -309,8 +403,8 @@ function renderProfile() {
 
   const expCards = (p.experience || []).map((ex) => {
     const role = typeof ex.role === "string" ? ex.role : ex.role[l];
-    const items = (Array.isArray(ex.highlights) ? ex.highlights : ex.highlights[l] || []).map((h) => `<li>${esc(h)}</li>`).join("");
-    return `<div class="card"><h3>${esc(role)}</h3><div class="muted" style="font-size:13px;margin-bottom:8px;">${esc(ex.org)} · ${esc(ex.period)}</div><ul style="margin:0;padding-left:18px;">${items}</ul></div>`;
+    const items = (Array.isArray(ex.highlights) ? ex.highlights : ex.highlights[l] || []).map((h) => `<li style="margin-bottom:4px;">${esc(h)}</li>`).join("");
+    return `<div class="card"><h3>${esc(role)}</h3><div class="muted" style="font-size:13px;margin-bottom:8px;"><strong>${esc(ex.org)}</strong> · ${esc(ex.period)}</div><ul style="margin:0;padding-left:18px;font-size:13px;">${items}</ul></div>`;
   }).join("");
 
   const eduCards = (p.education || []).map((ed) => {
@@ -318,15 +412,21 @@ function renderProfile() {
     return `<div class="card"><h3>${esc(deg)}</h3><div class="muted" style="font-size:13px;">${esc(ed.institution)} · ${esc(ed.period)}</div></div>`;
   }).join("");
   document.getElementById("exp-grid").innerHTML = expCards + eduCards;
+
+  const cats = p.stackCategories || FALLBACK_PROFILE.stackCategories;
+  document.getElementById("stack-grid").innerHTML = cats.map((c) => {
+    const area = typeof c.area === "string" ? c.area : c.area[l];
+    return `<div class="card"><h3>${esc(area)}</h3><p class="muted" style="font-size:13px;margin:0;">${esc(c.items)}</p></div>`;
+  }).join("");
 }
 
 function renderKpis() {
   const f = state.fleet;
   const e = state.evals;
   document.getElementById("kpi-grid").innerHTML = `
-    <div class="kpi"><strong>${f.passingRepos}/${f.totalRepos}</strong><span>Repositorios Verificados</span></div>
-    <div class="kpi"><strong>${f.totalTestsPassing}/${f.totalTestsPassing}</strong><span>Tests Automáticos Pass</span></div>
-    <div class="kpi"><strong>${f.totalViolations}</strong><span>Violaciones Guardrails</span></div>
+    <div class="kpi"><strong>12+ años</strong><span>Experiencia (desde 2014)</span></div>
+    <div class="kpi"><strong>${f.passingRepos}/${f.totalRepos}</strong><span>Repos BYOX Verificados</span></div>
+    <div class="kpi"><strong>${f.totalTestsPassing}/${f.totalTestsPassing}</strong><span>Tests Pass · ${f.totalViolations} Viol.</span></div>
     <div class="kpi"><strong>${e.initialScore} → ${e.finalScore}</strong><span>Agent Evals Auto-Score</span></div>
   `;
 }
@@ -540,6 +640,7 @@ document.getElementById("edit-profile-btn").onclick = () => {
 document.getElementById("apply-profile-btn").onclick = () => {
   state.profile.name = document.getElementById("ed-name").value;
   state.profile.headline = document.getElementById("ed-headline").value;
+  state.profile.phone = document.getElementById("ed-phone").value;
   state.profile.email = document.getElementById("ed-email").value;
   state.profile.location = document.getElementById("ed-location").value;
   state.profile.githubUsername = document.getElementById("ed-github").value;
