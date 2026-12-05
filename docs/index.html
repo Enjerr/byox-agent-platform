@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Enmanuel Jesús Ramos Rozalén — AI &amp; Cloud Software Engineer · BYOX</title>
-<meta name="description" content="Curriculum interactivo con Agente IA y Agenda de Reuniones de Enmanuel Jesús Ramos Rozalén — Senior Software Engineer, Cloud, Spring &amp; Autonomous AI Agents." />
+<title>Enmanuel Jesús Ramos Rozalén — AI Systems Engineer · LLMs, RAG, MCP &amp; GCP Data</title>
+<meta name="description" content="AI Systems Engineer &amp; Cloud Architect: 3 años en GCP (ETL, BigQuery, Dataflow, Dataproc), LLMs, RAG, MCP y Agentes Autónomos. CV interactivo con Agente IA y Agenda." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_ES" />
-<meta property="og:title" content="Enmanuel Jesús Ramos Rozalén — Senior Software Engineer | Cloud &amp; AI" />
-<meta property="og:description" content="CV interactivo con Agente IA, contacto directo por WhatsApp y agenda de reuniones. +12 años en Microservicios, Cloud y Agentes Autónomos (BYOX)." />
+<meta property="og:title" content="Enmanuel Jesús Ramos Rozalén — AI Systems Engineer | LLMs, RAG, MCP &amp; GCP Data" />
+<meta property="og:description" content="3 años en GCP (ETL, Dataflow, BigQuery) + LLMs, RAG, MCP y Agentes Autónomos (BYOX). Explora mi CV interactivo con Agente IA y agenda una reunión." />
 <meta property="og:url" content="https://enjerr.github.io/byox-agent-platform/" />
 <meta property="og:image" content="https://enjerr.github.io/byox-agent-platform/assets/avatar.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Enmanuel Jesús Ramos Rozalén — Senior Software Engineer | Cloud &amp; AI" />
-<meta name="twitter:description" content="CV interactivo con Agente IA, contacto directo por WhatsApp y agenda de reuniones. +12 años en Microservicios, Cloud y Agentes Autónomos (BYOX)." />
+<meta name="twitter:title" content="Enmanuel Jesús Ramos Rozalén — AI Systems Engineer | LLMs, RAG, MCP &amp; GCP Data" />
+<meta name="twitter:description" content="3 años en GCP (ETL, Dataflow, BigQuery) + LLMs, RAG, MCP y Agentes Autónomos (BYOX). CV interactivo con Agente IA." />
 <meta name="twitter:image" content="https://enjerr.github.io/byox-agent-platform/assets/avatar.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -401,6 +401,29 @@
     border-color: rgba(16, 185, 129, 0.4);
     background: rgba(16, 185, 129, 0.08);
   }
+  .pill-ai {
+    color: var(--accent);
+    border-color: rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.1);
+  }
+  .ai-pillar-card {
+    position: relative;
+    overflow: hidden;
+    border-top: 2px solid var(--accent-2);
+  }
+  .ai-pillar-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    margin-bottom: 8px;
+  }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .tab-btn {
     background: var(--surface-2);
@@ -704,7 +727,7 @@
   <header class="topbar no-print">
     <div class="brand-pill" id="verified-badge">
       <span class="pulse-dot"></span>
-      <span>6/6 REPOS VERIFIED · AI READY</span>
+      <span>AI SYSTEMS · LLM / RAG / MCP · GCP DATA</span>
     </div>
     <nav class="nav-links" id="nav-links">
       <a href="#sec-exp">Experiencia</a>
@@ -759,6 +782,10 @@
       <div id="cv-skills"></div>
     </div>
     <div class="kpi-grid" id="kpi-grid"></div>
+  </section>
+
+  <section id="ai-pillars-section" style="margin-top: 18px;">
+    <div class="grid-3" id="ai-pillars-grid"></div>
   </section>
 
   <section id="profile-drawer" class="drawer no-print">
@@ -847,8 +874,8 @@
 const FALLBACK_PROFILE = {
   name: "Enmanuel Jesús Ramos Rozalén",
   headline: {
-    es: "Ingeniero de Software Senior & Analista | Cloud, Automatización e IA",
-    en: "Senior Software Engineer & Analyst | Cloud, Automation & Agentic AI"
+    es: "AI Systems Engineer & Cloud Architect | LLMs, RAG, MCP, Agentes Autónomos & GCP Data",
+    en: "AI Systems Engineer & Cloud Architect | LLMs, RAG, MCP, Autonomous Agents & GCP Data"
   },
   location: "Costacabana, Almería (04120)",
   phone: "660 805 150",
@@ -858,32 +885,57 @@ const FALLBACK_PROFILE = {
   avatarUrl: "./assets/avatar.jpg",
   linkedinUrl: "https://www.linkedin.com/in/jesús-ramos-rozalén-5948a5ba",
   availability: {
-    es: "Disponible para ingeniería de software, arquitectura cloud, automatización e infraestructura de agentes autónomos",
-    en: "Open to senior software engineering, cloud architecture, automation, and autonomous agent infrastructure roles"
+    es: "Disponible para roles de AI Engineering, LLM / RAG / MCP Systems, Agentic AI & Cloud Data",
+    en: "Open to AI Engineering, LLM / RAG / MCP Systems, Agentic AI & Cloud Data Architecture roles"
   },
   summary: {
-    es: "Ingeniero de Software y Consultor Tecnológico Senior con amplia trayectoria en consultoría tecnológica, análisis de datos y arquitecturas distribuidas de microservicios con ecosistema Spring. 3 años de experiencia en Google Cloud Platform (GCP: ETL, Dataflow, BigQuery, Dataproc, Cloud Storage, Pub/Sub y pipelines de datos) e integración de LLMs, RAG, MCP (Model Context Protocol) y agentes autónomos de IA en el SDLC bajo Scrum.",
-    en: "Senior Software Engineer and Technology Consultant with extensive experience in technology consulting, data analytics, and distributed microservice architectures with the Spring ecosystem. 3 years of hands-on experience in Google Cloud Platform (GCP: ETL, Dataflow, BigQuery, Dataproc, Cloud Storage, Pub/Sub & data pipelines) as well as LLMs, RAG, MCP (Model Context Protocol), and autonomous AI agents across the SDLC under Scrum."
+    es: "AI Systems Engineer & Cloud Architect con 3 años de experiencia especializada en Google Cloud Platform (GCP: ETL, BigQuery, Dataflow, Dataproc, Cloud Storage, Pub/Sub) e ingeniería de sistemas con LLMs, RAG, MCP (Model Context Protocol) y agentes autónomos. Combino una sólida base en sistemas distribuidos de alta criticidad (Java SE21, Spring Boot/Cloud, Python, TypeScript) con el diseño de plataformas multi-agente evaluables (Agent Evals: 12.5 → 100/100) y Hard Guardrails en producción. Actualmente en Indra / Minsait y cursando el Grado en Ingeniería en Inteligencia Artificial.",
+    en: "AI Systems Engineer & Cloud Architect with 3 years of hands-on experience in Google Cloud Platform (GCP: ETL, BigQuery, Dataflow, Dataproc, Cloud Storage, Pub/Sub) and production AI systems using LLMs, RAG, MCP (Model Context Protocol), and autonomous agents. I combine mission-critical distributed engineering (Java SE21, Spring Boot/Cloud, Python, TypeScript) with verifiable multi-agent evaluation pipelines (Agent Evals: 12.5 → 100/100) and Hard Guardrails. Currently at Indra / Minsait and pursuing a B.Sc. in Artificial Intelligence Engineering."
   },
+  aiPillars: [
+    {
+      badge: "LLM & RAG",
+      title: { es: "Sistemas LLM & RAG en Producción", en: "Production LLM & RAG Systems" },
+      desc: {
+        es: "Diseño de arquitecturas de generación aumentada por recuperación (RAG), chunking semántico, embeddings, prompt engineering determinista y evaluación continua.",
+        en: "Design of Retrieval-Augmented Generation (RAG) architectures, semantic chunking, vector embeddings, deterministic prompting, and continuous evals."
+      }
+    },
+    {
+      badge: "MCP & AGENTS",
+      title: { es: "Agentes Autónomos, MCP & Guardrails", en: "Autonomous Agents, MCP & Guardrails" },
+      desc: {
+        es: "Orquestación multi-agente (Coordinador → Ejecutores → Evaluador), Model Context Protocol (MCP), Playwright MCP y guardrails estáticos AST con 0 violaciones.",
+        en: "Multi-agent orchestration (Coordinator → Executors → Evaluator), Model Context Protocol (MCP), Playwright MCP, and zero-violation AST guardrails."
+      }
+    },
+    {
+      badge: "GCP DATA & ETL",
+      title: { es: "Ingeniería de Datos & ETL en GCP (3 años)", en: "GCP Data Engineering & ETL (3 yrs)" },
+      desc: {
+        es: "Pipelines ETL/ELT escalables sobre Google Cloud Platform: BigQuery, Dataflow, Dataproc, Pub/Sub, Cloud Storage, Cloud Run y bases vectoriales/NoSQL.",
+        en: "Scalable ETL/ELT pipelines on Google Cloud Platform: BigQuery, Dataflow, Dataproc, Pub/Sub, Cloud Storage, Cloud Run, plus NoSQL/SQL."
+      }
+    }
+  ],
   skills: [
-    "Java (SE8 / SE21) & Spring Ecosystem",
-    "Spring Boot / Cloud / Batch / Integration",
-    "TypeScript / Node.js / React / Angular",
-    "Python / C# / Dart & Flutter",
-    "Docker / GCP (ETL, BigQuery, Dataflow, Dataproc) / AWS",
-    "Oracle (PL/SQL) / MongoDB / SQL Server",
-    "LLMs, RAG & MCP (Model Context Protocol)",
-    "Autonomous AI Agents & Agent Evals",
-    "Hard Guardrails & Playwright MCP",
+    "LLMs, RAG & Prompt Engineering",
+    "MCP (Model Context Protocol) & Playwright MCP",
+    "Autonomous Multi-Agent Systems & Evals",
+    "GCP (ETL, BigQuery, Dataflow, Dataproc, Pub/Sub)",
+    "Python / TypeScript / Node.js",
+    "Java (SE8 / SE21) & Spring Boot / Cloud / Batch",
+    "Docker / AWS / CI-CD & Hard Guardrails",
     "MongoDB SI Architect Certified (2024)",
-    "Git / Bitbucket / Maven / JUnit / Scrum"
+    "Oracle (PL/SQL) / SQL Server / Vector Search",
+    "React / Angular / Dart & Flutter"
   ],
   stackCategories: [
-    { area: { es: "Backend y Microservicios", en: "Backend & Microservices" }, items: "Java (SE8 / SE21), Spring Boot, Spring Cloud, Spring Batch, Spring Integration, Spring DI, Hibernate/JPA, Python, C#, PHP, APIs REST." },
-    { area: { es: "Frontend y Movilidad", en: "Frontend & Mobile" }, items: "React JS, Angular, Node.js, JavaScript / TypeScript, HTML5, CSS3, Dart / Flutter." },
-    { area: { es: "Cloud, Contenedores e IA (LLMs / RAG / MCP)", en: "Cloud, Containers & AI (LLMs / RAG / MCP)" }, items: "GCP (3 años en ETL, BigQuery, Dataflow, Dataproc, Cloud Storage, Pub/Sub, Cloud Run), AWS, Docker, LLMs, RAG, MCP (Model Context Protocol), Machine Learning, agentes autónomos, Agent Evals y Guardrails." },
-    { area: { es: "Bases de Datos y Datos", en: "Databases & Data" }, items: "Oracle (PL/SQL), MongoDB (NoSQL), SQL Server, MySQL, Big Data & Analytics, Power BI, R." },
-    { area: { es: "DevOps y Certificaciones", en: "DevOps & Certifications" }, items: "MongoDB SI Architect Certified (2024), Git, Bitbucket, Maven, JUnit, Bash, Scrum y seguridad de la información." }
+    { area: { es: "IA Generativa, LLMs, RAG y MCP", en: "Generative AI, LLMs, RAG & MCP" }, items: "LLMs, RAG (Retrieval-Augmented Generation), MCP (Model Context Protocol), Playwright MCP, Agentes Autónomos, Agent Evals, Hard Guardrails, Machine Learning, Python." },
+    { area: { es: "Google Cloud (GCP), Data & ETL (3 años)", en: "Google Cloud (GCP), Data & ETL (3 yrs)" }, items: "Pipelines ETL/ELT, BigQuery, Dataflow, Dataproc, Cloud Storage, Pub/Sub, Cloud Run, Docker, AWS, Big Data & Analytics, Power BI." },
+    { area: { es: "Backend, Microservicios y APIs", en: "Backend, Microservices & APIs" }, items: "Java (SE8 / SE21), Spring Boot, Spring Cloud, Spring Batch, Spring Integration, Hibernate/JPA, TypeScript, Node.js, Python, C#, APIs REST." },
+    { area: { es: "Bases de Datos y Persistencia", en: "Databases & Persistence" }, items: "MongoDB (SI Architect Certified 2024), Oracle (PL/SQL), SQL Server, MySQL, motores WAL embebidos y modelado para búsqueda semántica." },
+    { area: { es: "Frontend, DevOps y Calidad", en: "Frontend, DevOps & Quality" }, items: "React JS, Angular, Dart / Flutter, Git, Bitbucket, GitHub Actions CI, Maven, JUnit, Bash, Scrum y seguridad de la información." }
   ],
   experience: [
     {
@@ -1145,7 +1197,17 @@ function renderProfile() {
   document.getElementById("ai-input").placeholder = t.aiPlaceholder;
   document.getElementById("ai-send").textContent = t.aiSend;
 
-  document.getElementById("cv-skills").innerHTML = p.skills.map((s) => `<span class="pill">${esc(s)}</span>`).join("");
+  document.getElementById("cv-skills").innerHTML = p.skills.map((s) => {
+    const isAi = /(LLM|RAG|MCP|Agent|GCP|Eval|Guardrail)/i.test(s);
+    return `<span class="pill ${isAi ? "pill-ai" : ""}">${esc(s)}</span>`;
+  }).join("");
+
+  const aiPillars = p.aiPillars || FALLBACK_PROFILE.aiPillars;
+  document.getElementById("ai-pillars-grid").innerHTML = aiPillars.map((ap) => {
+    const title = typeof ap.title === "string" ? ap.title : ap.title[l];
+    const desc = typeof ap.desc === "string" ? ap.desc : ap.desc[l];
+    return `<div class="card ai-pillar-card"><span class="ai-pillar-badge">${esc(ap.badge)}</span><h3>${esc(title)}</h3><p class="muted" style="font-size:13px;margin:0;">${esc(desc)}</p></div>`;
+  }).join("");
 
   document.getElementById("ed-name").value = p.name;
   document.getElementById("ed-headline").value = typeof p.headline === "string" ? p.headline : p.headline[l];
