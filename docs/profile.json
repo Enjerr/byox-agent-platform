@@ -4,10 +4,12 @@
     "es": "Ingeniero de Software Senior & Analista | Cloud, Automatización e IA",
     "en": "Senior Software Engineer & Analyst | Cloud, Automation & Agentic AI"
   },
-  "location": "Aguadulce, Almería (04720)",
+  "location": "Costacabana, Almería (04120)",
   "phone": "660 805 150",
+  "whatsappNumber": "34660805150",
   "email": "ramosrozalen@gmail.com",
   "githubUsername": "Enjerr",
+  "avatarUrl": "./assets/avatar.jpg",
   "linkedinUrl": "https://www.linkedin.com/in/jesús-ramos-rozalén-5948a5ba",
   "websiteUrl": "https://enjerr.github.io/byox-agent-platform/",
   "availability": {

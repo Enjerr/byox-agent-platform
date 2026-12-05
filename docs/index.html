@@ -3,141 +3,759 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Enmanuel Jesús Ramos Rozalén — Curriculum &amp; BYOX Autonomous Agent Infrastructure</title>
+<title>Enmanuel Jesús Ramos Rozalén — AI &amp; Cloud Software Engineer · BYOX</title>
+<meta name="description" content="Curriculum interactivo con Agente IA y Agenda de Reuniones de Enmanuel Jesús Ramos Rozalén — Senior Software Engineer, Cloud, Spring &amp; Autonomous AI Agents." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:title" content="Enmanuel Jesús Ramos Rozalén — Senior Software Engineer | Cloud &amp; AI" />
+<meta property="og:description" content="CV interactivo con Agente IA, contacto directo por WhatsApp y agenda de reuniones. +12 años en Microservicios, Cloud y Agentes Autónomos (BYOX)." />
+<meta property="og:url" content="https://enjerr.github.io/byox-agent-platform/" />
+<meta property="og:image" content="https://enjerr.github.io/byox-agent-platform/assets/avatar.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Enmanuel Jesús Ramos Rozalén — Senior Software Engineer | Cloud &amp; AI" />
+<meta name="twitter:description" content="CV interactivo con Agente IA, contacto directo por WhatsApp y agenda de reuniones. +12 años en Microservicios, Cloud y Agentes Autónomos (BYOX)." />
+<meta name="twitter:image" content="https://enjerr.github.io/byox-agent-platform/assets/avatar.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #070b14;
-    --surface: #0f172a;
-    --surface-2: #162038;
-    --border: #233252;
-    --text: #e2e8f0;
+    --bg: #050814;
+    --bg-2: #0a1024;
+    --surface: rgba(15, 23, 42, 0.72);
+    --surface-solid: #0f172a;
+    --surface-2: rgba(22, 32, 56, 0.85);
+    --border: rgba(148, 163, 184, 0.18);
+    --border-strong: rgba(56, 189, 248, 0.42);
+    --text: #f1f5f9;
     --muted: #94a3b8;
     --accent: #38bdf8;
     --accent-2: #818cf8;
-    --success: #34d399;
+    --success: #10b981;
+    --whatsapp: #25d366;
     --warn: #fbbf24;
     --danger: #f87171;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   [data-theme="light"] {
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --surface-2: #f1f5f9;
-    --border: #cbd5e1;
+    --bg: #f1f5f9;
+    --bg-2: #e2e8f0;
+    --surface: rgba(255, 255, 255, 0.86);
+    --surface-solid: #ffffff;
+    --surface-2: rgba(241, 245, 249, 0.92);
+    --border: rgba(15, 23, 42, 0.12);
+    --border-strong: rgba(2, 132, 199, 0.45);
     --text: #0f172a;
     --muted: #475569;
     --accent: #0284c7;
     --accent-2: #4f46e5;
     --success: #059669;
+    --whatsapp: #16a34a;
     --warn: #d97706;
     --danger: #dc2626;
+    --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
     font-family: var(--sans);
     line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .bg-aurora {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 12% 8%, rgba(56, 189, 248, 0.16), transparent 65%),
+      radial-gradient(50% 40% at 88% 12%, rgba(129, 140, 248, 0.16), transparent 65%),
+      radial-gradient(45% 40% at 75% 85%, rgba(16, 185, 129, 0.1), transparent 65%);
+  }
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 30%, transparent 100%);
+    opacity: 0.35;
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   code, pre { font-family: var(--mono); }
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 24px 20px 64px; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 20px 96px; }
+
   .topbar {
-    display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
-    padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    position: sticky;
+    top: 12px;
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    margin-bottom: 24px;
+    border-radius: 16px;
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
   }
   .brand-pill {
-    display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
-    padding: 5px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
     color: var(--success);
   }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: pulseRing 2.2s infinite;
+  }
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+    70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+  .nav-links {
+    display: flex;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .nav-links a { color: var(--muted); transition: color 0.15s; }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 920px) { .nav-links { display: none; } }
+
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn {
-    border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--sans);
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    text-decoration: none;
   }
-  .btn:hover { border-color: var(--accent); }
-  .btn-primary { background: var(--accent); color: #06101c; border-color: transparent; }
+  .btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+  }
+  .btn-primary:hover { box-shadow: 0 10px 28px rgba(56, 189, 248, 0.4); }
+  .btn-whatsapp {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+  }
+  .btn-whatsapp:hover { box-shadow: 0 10px 28px rgba(37, 211, 102, 0.42); }
+  .btn-ai {
+    background: rgba(129, 140, 248, 0.16);
+    border-color: rgba(129, 140, 248, 0.48);
+    color: var(--text);
+  }
+  .btn-ai:hover {
+    background: rgba(129, 140, 248, 0.26);
+    border-color: var(--accent-2);
+  }
+
   .hero {
-    display: grid; grid-template-columns: 1.8fr 1fr; gap: 20px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+    display: grid;
+    grid-template-columns: 1.85fr 1fr;
+    gap: 24px;
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
   }
-  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
-  h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.2; }
-  h2 { margin: 32px 0 12px; font-size: 20px; border-left: 3px solid var(--accent); padding-left: 10px; }
-  h3 { margin: 0 0 6px; font-size: 16px; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(450px circle at 0% 0%, rgba(56, 189, 248, 0.08), transparent 60%);
+    pointer-events: none;
+  }
+  @media (max-width: 880px) { .hero { grid-template-columns: 1fr; padding: 20px; } }
+
+  .hero-header {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 560px) { .hero-header { flex-direction: column; align-items: flex-start; } }
+
+  .avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 108px;
+    height: 108px;
+    border-radius: 28px;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--success));
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.28);
+  }
+  .avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 25px;
+    display: block;
+    background: var(--surface-solid);
+  }
+  .avatar-status {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--success);
+    border: 3px solid var(--surface-solid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #fff;
+    title: "Disponible";
+  }
+
+  h1 {
+    margin: 0 0 4px;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    background: linear-gradient(120deg, var(--text) 35%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .headline {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--success);
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    margin: 14px 0 16px;
+  }
+  .meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: border-color 0.15s, color 0.15s, transform 0.15s;
+  }
+  .meta-chip a { color: var(--text); font-weight: 600; }
+  .meta-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .meta-chip-wa {
+    border-color: rgba(37, 211, 102, 0.45);
+    background: rgba(37, 211, 102, 0.1);
+    color: var(--whatsapp);
+    cursor: pointer;
+  }
+  .meta-chip-wa a { color: var(--whatsapp); }
+  .meta-chip-wa:hover { border-color: var(--whatsapp); background: rgba(37, 211, 102, 0.18); }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 18px;
+  }
+
+  h2 {
+    margin: 42px 0 16px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::before {
+    content: "";
+    width: 4px;
+    height: 22px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
   .muted { color: var(--muted); }
-  .meta-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 10px 0 14px; }
-  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; align-content: start; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    align-content: start;
+  }
   .kpi {
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    transition: border-color 0.18s, transform 0.18s;
   }
-  .kpi strong { display: block; font-size: 22px; font-family: var(--mono); color: var(--accent); }
+  .kpi:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .kpi strong {
+    display: block;
+    font-size: 22px;
+    font-family: var(--mono);
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
   .kpi span { font-size: 12px; color: var(--muted); }
+
   .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    transition: border-color 0.18s, transform 0.18s;
   }
+  .card:hover { border-color: var(--border-strong); }
+  .exp-card { border-left: 3px solid var(--accent); }
+  .edu-card { border-left: 3px solid var(--accent-2); }
+
   .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } }
-  @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+  @media (max-width: 920px) { .grid-3 { grid-template-columns: 1fr; } }
+  @media (max-width: 740px) { .grid-2 { grid-template-columns: 1fr; } }
+
   .pill {
-    display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
-    background: var(--surface-2); border: 1px solid var(--border); margin: 3px 4px 3px 0;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin: 3px 4px 3px 0;
   }
-  .pill-ok { color: var(--success); border-color: color-mix(in srgb, var(--success) 45%, transparent); }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .pill-ok {
+    color: var(--success);
+    border-color: rgba(16, 185, 129, 0.4);
+    background: rgba(16, 185, 129, 0.08);
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .tab-btn {
-    background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
-    padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    font-family: var(--sans);
+    transition: all 0.15s;
   }
-  .tab-btn.active { background: var(--accent); color: #06101c; border-color: transparent; }
-  textarea, input[type="text"] {
-    width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 10px; font-family: var(--mono); font-size: 13px;
+  .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #ffffff;
+    border-color: transparent;
   }
+
+  textarea, input[type="text"], input[type="email"], input[type="date"], select {
+    width: 100%;
+    background: var(--bg-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 13px;
+    outline: none;
+  }
+  textarea:focus, input:focus, select:focus { border-color: var(--accent); }
   pre.out {
-    background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px;
-    font-size: 12px; overflow-x: auto; white-space: pre-wrap; margin: 10px 0 0; min-height: 76px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 12px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    margin: 12px 0 0;
+    min-height: 76px;
   }
   .drawer {
-    display: none; margin-top: 16px; background: var(--surface); border: 1px solid var(--accent);
-    border-radius: 12px; padding: 18px;
+    display: none;
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 20px;
   }
   .drawer.open { display: block; }
   .bar-track {
-    width: 100%; height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden;
-    border: 1px solid var(--border); margin-top: 6px;
+    width: 100%;
+    height: 10px;
+    background: var(--bg);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-top: 6px;
   }
   .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--success)); }
+
+  /* Floating AI Concierge & Meeting Scheduler */
+  .ai-fab {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    color: #f8fafc;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 14px 36px rgba(2, 6, 23, 0.65), 0 0 0 1px rgba(129, 140, 248, 0.3);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .ai-fab:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 18px 42px rgba(56, 189, 248, 0.35);
+  }
+  .ai-fab-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.4);
+  }
+
+  .ai-panel {
+    position: fixed;
+    right: 22px;
+    bottom: 84px;
+    z-index: 65;
+    width: min(430px, calc(100vw - 24px));
+    max-height: min(640px, calc(100vh - 110px));
+    display: none;
+    flex-direction: column;
+    background: var(--surface-solid);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    box-shadow: 0 28px 70px rgba(2, 6, 23, 0.72);
+    overflow: hidden;
+  }
+  .ai-panel.open { display: flex; }
+  .ai-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.16));
+    border-bottom: 1px solid var(--border);
+  }
+  .ai-head-info { display: flex; align-items: center; gap: 10px; }
+  .ai-head-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid var(--accent);
+  }
+  .ai-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .msg {
+    max-width: 90%;
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .msg-bot {
+    align-self: flex-start;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+  }
+  .msg-user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+  .ai-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-2);
+  }
+  .prompt-chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    color: var(--text);
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .prompt-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .ai-input-row {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-solid);
+  }
+  .ai-input-row input { font-family: var(--sans); }
+
+  .sched-card {
+    margin-top: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sched-slots { display: flex; flex-wrap: wrap; gap: 6px; }
+  .slot-btn {
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    font-family: var(--mono);
+  }
+  .slot-btn.active {
+    background: var(--accent);
+    color: #06101c;
+    border-color: transparent;
+  }
+  .sched-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
   @media print {
-    body { background: #fff; color: #000; }
-    .no-print { display: none !important; }
-    .card, .hero, .kpi { border-color: #ccc; background: #fff; }
+    @page { margin: 10mm 12mm; size: A4; }
+    :root, [data-theme="dark"], [data-theme="light"] {
+      --bg: #ffffff !important;
+      --bg-2: #f8fafc !important;
+      --surface: #ffffff !important;
+      --surface-solid: #ffffff !important;
+      --surface-2: #f1f5f9 !important;
+      --border: #cbd5e1 !important;
+      --border-strong: #94a3b8 !important;
+      --text: #0f172a !important;
+      --muted: #334155 !important;
+      --accent: #0369a1 !important;
+      --accent-2: #4338ca !important;
+      --success: #047857 !important;
+      --whatsapp: #15803d !important;
+    }
+    body {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      font-size: 11.5px;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .wrap { max-width: 100%; padding: 0; }
+    .no-print, .bg-aurora, .bg-grid, .ai-fab, .ai-panel { display: none !important; }
+    .hero, .card, .kpi {
+      background: #ffffff !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      border: 1px solid #cbd5e1 !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .hero {
+      grid-template-columns: 2.1fr 1fr !important;
+      padding: 16px !important;
+      gap: 14px !important;
+    }
+    .hero::before { display: none !important; }
+    .avatar-wrap { width: 82px; height: 82px; border-radius: 16px; box-shadow: none !important; }
+    .avatar-img { border-radius: 14px; }
+    h1 {
+      font-size: 22px !important;
+      background: none !important;
+      -webkit-background-clip: border-box !important;
+      -webkit-text-fill-color: #0f172a !important;
+      color: #0f172a !important;
+    }
+    .headline { color: #0369a1 !important; font-size: 13.5px !important; }
+    .availability-badge { font-size: 10.5px; color: #047857 !important; border-color: #a7f3d0 !important; background: #ecfdf5 !important; }
+    .meta-row { margin: 8px 0 10px !important; gap: 6px !important; font-size: 11px !important; }
+    .meta-chip { padding: 3px 8px !important; background: #f1f5f9 !important; color: #0f172a !important; }
+    .meta-chip a { color: #0369a1 !important; }
+    .kpi-grid { gap: 8px !important; }
+    .kpi { padding: 10px !important; background: #f8fafc !important; }
+    .kpi strong {
+      font-size: 16px !important;
+      background: none !important;
+      -webkit-background-clip: border-box !important;
+      -webkit-text-fill-color: #0369a1 !important;
+      color: #0369a1 !important;
+    }
+    h2 {
+      margin: 16px 0 8px !important;
+      font-size: 15px !important;
+      color: #0f172a !important;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 { font-size: 13px !important; color: #0f172a !important; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
+    .card { padding: 12px !important; border-radius: 10px !important; }
+    .pill { font-size: 10px !important; padding: 2px 7px !important; background: #f1f5f9 !important; color: #0f172a !important; }
+    .pill-ok { color: #047857 !important; background: #ecfdf5 !important; border-color: #a7f3d0 !important; }
   }
 </style>
 </head>
 <body>
+<div class="bg-aurora"></div>
+<div class="bg-grid"></div>
+
 <div class="wrap">
-  <div class="topbar no-print">
-    <div class="brand-pill" id="verified-badge">● 6/6 REPOS VERIFIED · 0 GUARDRAIL VIOLATIONS</div>
+  <header class="topbar no-print">
+    <div class="brand-pill" id="verified-badge">
+      <span class="pulse-dot"></span>
+      <span>6/6 REPOS VERIFIED · AI READY</span>
+    </div>
+    <nav class="nav-links" id="nav-links">
+      <a href="#sec-exp">Experiencia</a>
+      <a href="#sec-stack">Stack</a>
+      <a href="#sec-arch">BYOX AI</a>
+      <a href="#sec-fleet">Flota</a>
+      <a href="#sec-playground">Lab</a>
+    </nav>
     <div class="toolbar">
       <button class="btn" id="lang-btn" type="button">ES / EN</button>
-      <button class="btn" id="theme-btn" type="button">Theme</button>
-      <button class="btn" id="edit-profile-btn" type="button">Personalizar CV</button>
-      <button class="btn btn-primary" id="print-btn" type="button">Imprimir / PDF</button>
+      <button class="btn" id="theme-btn" type="button">Tema</button>
+      <button class="btn" id="edit-profile-btn" type="button">Personalizar</button>
+      <button class="btn btn-primary" id="print-btn" type="button">PDF</button>
     </div>
-  </div>
+  </header>
 
   <section class="hero">
     <div>
-      <h1 id="cv-name">Enmanuel Jesús Ramos Rozalén</h1>
-      <div id="cv-headline" style="font-size:17px;color:var(--accent);font-weight:600;"></div>
+      <div class="hero-header">
+        <div class="avatar-wrap">
+          <img
+            id="cv-avatar"
+            class="avatar-img"
+            src="./assets/avatar.jpg"
+            onerror="this.onerror=null;this.src='https://github.com/Enjerr.png';"
+            alt="Enmanuel Jesús Ramos Rozalén"
+          />
+          <span class="avatar-status" title="Online · Disponible">✓</span>
+        </div>
+        <div>
+          <h1 id="cv-name">Enmanuel Jesús Ramos Rozalén</h1>
+          <div class="headline" id="cv-headline"></div>
+          <div class="availability-badge" id="cv-availability"></div>
+        </div>
+      </div>
+
       <div class="meta-row" id="cv-meta"></div>
-      <p id="cv-summary" style="margin:0 0 12px;font-size:14px;"></p>
+      <p id="cv-summary" style="margin:0 0 14px;font-size:14.5px;"></p>
+
+      <div class="hero-actions no-print">
+        <a id="cta-whatsapp" class="btn btn-whatsapp" target="_blank" rel="noopener">
+          <span>💬</span><span id="cta-wa-label">WhatsApp Directo</span>
+        </a>
+        <button id="cta-ai-agent" class="btn btn-ai" type="button">
+          <span>🤖</span><span id="cta-ai-label">Hablar con Agente IA</span>
+        </button>
+        <button id="cta-schedule" class="btn btn-primary" type="button">
+          <span>📅</span><span id="cta-sched-label">Agendar Reunión</span>
+        </button>
+      </div>
+
       <div id="cv-skills"></div>
     </div>
     <div class="kpi-grid" id="kpi-grid"></div>
@@ -149,10 +767,12 @@
       <div><label class="muted" style="font-size:12px;">Nombre</label><input id="ed-name" type="text" /></div>
       <div><label class="muted" style="font-size:12px;">Rol / Titular</label><input id="ed-headline" type="text" /></div>
       <div><label class="muted" style="font-size:12px;">Teléfono</label><input id="ed-phone" type="text" /></div>
+      <div><label class="muted" style="font-size:12px;">WhatsApp (cód. país, ej. 34660805150)</label><input id="ed-whatsapp" type="text" /></div>
       <div><label class="muted" style="font-size:12px;">Email</label><input id="ed-email" type="text" /></div>
       <div><label class="muted" style="font-size:12px;">Ubicación</label><input id="ed-location" type="text" /></div>
       <div><label class="muted" style="font-size:12px;">Usuario GitHub</label><input id="ed-github" type="text" /></div>
       <div><label class="muted" style="font-size:12px;">LinkedIn URL</label><input id="ed-linkedin" type="text" /></div>
+      <div><label class="muted" style="font-size:12px;">Avatar URL</label><input id="ed-avatar" type="text" /></div>
     </div>
     <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn btn-primary" id="apply-profile-btn" type="button">Aplicar vista previa</button>
@@ -191,6 +811,38 @@
   </div>
 </div>
 
+<!-- Floating AI Agent Button -->
+<button class="ai-fab no-print" id="ai-fab" type="button" aria-label="Abrir Agente IA">
+  <span>🤖</span>
+  <span id="ai-fab-text">Enjerr AI</span>
+  <span class="ai-fab-badge" id="ai-fab-badge">Agendar</span>
+</button>
+
+<!-- AI Agent & Meeting Scheduler Drawer -->
+<aside class="ai-panel no-print" id="ai-panel" aria-live="polite">
+  <div class="ai-head">
+    <div class="ai-head-info">
+      <img
+        class="ai-head-avatar"
+        src="./assets/avatar.jpg"
+        onerror="this.onerror=null;this.src='https://github.com/Enjerr.png';"
+        alt="Enjerr AI"
+      />
+      <div>
+        <div style="font-weight:700;font-size:14px;" id="ai-title">Enjerr AI · Asistente &amp; Citas</div>
+        <div style="font-size:11px;color:var(--success);" id="ai-subtitle">● En línea · Responde sobre el CV o agenda reunión</div>
+      </div>
+    </div>
+    <button class="btn" id="ai-close" type="button" style="padding:4px 10px;">✕</button>
+  </div>
+  <div class="ai-messages" id="ai-messages"></div>
+  <div class="ai-prompts" id="ai-prompts"></div>
+  <form class="ai-input-row" id="ai-form">
+    <input id="ai-input" type="text" autocomplete="off" placeholder="Pregunta sobre experiencia, stack o pide agendar..." />
+    <button class="btn btn-primary" type="submit" id="ai-send">Enviar</button>
+  </form>
+</aside>
+
 <script>
 const FALLBACK_PROFILE = {
   name: "Enmanuel Jesús Ramos Rozalén",
@@ -198,11 +850,17 @@ const FALLBACK_PROFILE = {
     es: "Ingeniero de Software Senior & Analista | Cloud, Automatización e IA",
     en: "Senior Software Engineer & Analyst | Cloud, Automation & Agentic AI"
   },
-  location: "Aguadulce, Almería (04720)",
+  location: "Costacabana, Almería (04120)",
   phone: "660 805 150",
+  whatsappNumber: "34660805150",
   email: "ramosrozalen@gmail.com",
   githubUsername: "Enjerr",
+  avatarUrl: "./assets/avatar.jpg",
   linkedinUrl: "https://www.linkedin.com/in/jesús-ramos-rozalén-5948a5ba",
+  availability: {
+    es: "Disponible para ingeniería de software, arquitectura cloud, automatización e infraestructura de agentes autónomos",
+    en: "Open to senior software engineering, cloud architecture, automation, and autonomous agent infrastructure roles"
+  },
   summary: {
     es: "Ingeniero de Software y Consultor Tecnológico Senior con más de 12 años de experiencia (desde 2014) en consultoría tecnológica, análisis de datos y arquitecturas distribuidas de microservicios con ecosistema Spring (Spring Boot, Spring Cloud, Spring Batch, Spring Integration). Actualmente en Indra / Minsait liderando desarrollos backend de alta criticidad para grandes clientes del sector bancario, telecomunicaciones y sector público (CaixaBank, Banco Santander, Vodafone, Seguridad Social y Ministerio de Energía), procesos batch masivos, contenerización con Docker, entornos Cloud (GCP/AWS) e integración de flujos asistidos por agentes autónomos de IA en el SDLC bajo Scrum.",
     en: "Senior Software Engineer and Technology Consultant with 12+ years of experience (since 2014) in technology consulting, data analytics, and distributed microservice architectures with the Spring ecosystem. Currently at Indra / Minsait leading mission-critical backend systems for CaixaBank, Banco Santander, Vodafone, Social Security, and Ministry of Energy, massive batch pipelines, Docker, GCP/AWS, and autonomous AI agent SDLC workflows under Scrum."
@@ -352,10 +1010,60 @@ const FALLBACK_EVALS = {
   ]
 };
 
+const I18N = {
+  es: {
+    secExp: "1. Experiencia Profesional & Formación Académica",
+    secStack: "2. Stack Tecnológico y Certificaciones",
+    secArch: "3. Infraestructura Autónoma Estilo SpaceX (4 Pilares Verificables)",
+    secFleet: "4. Flota Modular Build-Your-Own-X (6 Repositorios GitHub Públicos)",
+    secPlay: "5. Laboratorio Interactivo en Vivo (Prueba los 5 Motores desde el Navegador)",
+    ctaWa: "WhatsApp Directo",
+    ctaAi: "Hablar con Agente IA",
+    ctaSched: "Agendar Reunión",
+    fabText: "Enjerr AI",
+    fabBadge: "Agendar",
+    aiTitle: "Enjerr AI · Asistente & Citas",
+    aiSub: "● En línea · Responde sobre el CV o agenda reunión",
+    aiPlaceholder: "Pregunta sobre experiencia, stack o pide agendar...",
+    aiSend: "Enviar",
+    waChipHint: "Abrir WhatsApp directo",
+    prompts: [
+      "📅 Agendar reunión",
+      "💼 Resumen de experiencia",
+      "🤖 Arquitectura BYOX & IA",
+      "🛠️ Stack técnico"
+    ]
+  },
+  en: {
+    secExp: "1. Professional Experience & Education",
+    secStack: "2. Tech Stack & Certifications",
+    secArch: "3. SpaceX-Style Autonomous Infrastructure (4 Verifiable Pillars)",
+    secFleet: "4. Build-Your-Own-X Modular Fleet (6 Public GitHub Repos)",
+    secPlay: "5. Live Interactive Playground (Test All 5 Engines in Browser)",
+    ctaWa: "Direct WhatsApp",
+    ctaAi: "Chat with AI Agent",
+    ctaSched: "Schedule Meeting",
+    fabText: "Enjerr AI",
+    fabBadge: "Book Call",
+    aiTitle: "Enjerr AI · Assistant & Booking",
+    aiSub: "● Online · Ask about CV or book a meeting",
+    aiPlaceholder: "Ask about experience, tech stack, or schedule...",
+    aiSend: "Send",
+    waChipHint: "Open direct WhatsApp",
+    prompts: [
+      "📅 Schedule meeting",
+      "💼 Experience summary",
+      "🤖 BYOX & AI Architecture",
+      "🛠️ Tech stack"
+    ]
+  }
+};
+
 const state = {
   lang: "es",
   pillar: 0,
   demo: "git",
+  aiBooted: false,
   profile: structuredClone(FALLBACK_PROFILE),
   fleet: structuredClone(FALLBACK_FLEET),
   evals: structuredClone(FALLBACK_EVALS),
@@ -372,44 +1080,91 @@ function esc(str) {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+function getWhatsappDigits(p) {
+  const raw = (p.whatsappNumber || p.phone || "34660805150").replace(/\D+/g, "");
+  return raw.length === 9 ? "34" + raw : raw;
+}
+
+function getWhatsappUrl(p, customText) {
+  const digits = getWhatsappDigits(p);
+  const defaultMsg = state.lang === "es"
+    ? "Hola Enmanuel, he visto tu CV interactivo y me gustaría hablar contigo."
+    : "Hi Enmanuel, I saw your interactive CV and would like to connect with you.";
+  return `https://wa.me/${digits}?text=${encodeURIComponent(customText || defaultMsg)}`;
+}
+
 function renderProfile() {
   const p = state.profile;
   const l = state.lang;
+  const t = I18N[l];
+
   document.getElementById("cv-name").textContent = p.name;
   document.getElementById("cv-headline").textContent = typeof p.headline === "string" ? p.headline : p.headline[l];
   document.getElementById("cv-summary").textContent = typeof p.summary === "string" ? p.summary : p.summary[l];
+  const avail = p.availability ? (typeof p.availability === "string" ? p.availability : p.availability[l]) : "";
+  document.getElementById("cv-availability").textContent = avail ? `● ${avail}` : "";
+
+  const avatarEl = document.getElementById("cv-avatar");
+  const fallbackGh = `https://github.com/${encodeURIComponent(p.githubUsername || "Enjerr")}.png`;
+  avatarEl.src = p.avatarUrl || fallbackGh;
+
   const ghHref = p.githubUsername && p.githubUsername !== "YOUR_GITHUB_USERNAME"
     ? `https://github.com/${encodeURIComponent(p.githubUsername)}`
     : "#sec-fleet";
   const liHref = p.linkedinUrl.startsWith("http") ? p.linkedinUrl : `https://${p.linkedinUrl}`;
-  const phoneHtml = p.phone ? `<span>📞 <a href="tel:${esc(p.phone.replace(/\s+/g, ""))}">${esc(p.phone)}</a></span>` : "";
+  const waHref = getWhatsappUrl(p);
+
+  const phoneHtml = p.phone
+    ? `<span class="meta-chip meta-chip-wa" title="${esc(t.waChipHint)}">💬 <a href="${waHref}" target="_blank" rel="noopener">+34 ${esc(p.phone)} · WhatsApp</a></span>`
+    : "";
 
   document.getElementById("cv-meta").innerHTML = `
-    <span>📍 ${esc(p.location)}</span>
+    <span class="meta-chip">📍 ${esc(p.location)}</span>
     ${phoneHtml}
-    <span>✉️ <a href="mailto:${esc(p.email)}">${esc(p.email)}</a></span>
-    <span>🐙 <a href="${ghHref}" target="_blank" rel="noopener">github.com/${esc(p.githubUsername)}</a></span>
-    <span>🔗 <a href="${esc(liHref)}" target="_blank" rel="noopener">LinkedIn</a></span>
+    <span class="meta-chip">✉️ <a href="mailto:${esc(p.email)}">${esc(p.email)}</a></span>
+    <span class="meta-chip">🐙 <a href="${ghHref}" target="_blank" rel="noopener">github.com/${esc(p.githubUsername)}</a></span>
+    <span class="meta-chip">🔗 <a href="${esc(liHref)}" target="_blank" rel="noopener">LinkedIn</a></span>
   `;
+
+  document.getElementById("cta-whatsapp").href = waHref;
+  document.getElementById("cta-wa-label").textContent = t.ctaWa;
+  document.getElementById("cta-ai-label").textContent = t.ctaAi;
+  document.getElementById("cta-sched-label").textContent = t.ctaSched;
+
+  document.getElementById("sec-exp").textContent = t.secExp;
+  document.getElementById("sec-stack").textContent = t.secStack;
+  document.getElementById("sec-arch").textContent = t.secArch;
+  document.getElementById("sec-fleet").textContent = t.secFleet;
+  document.getElementById("sec-playground").textContent = t.secPlay;
+
+  document.getElementById("ai-fab-text").textContent = t.fabText;
+  document.getElementById("ai-fab-badge").textContent = t.fabBadge;
+  document.getElementById("ai-title").textContent = t.aiTitle;
+  document.getElementById("ai-subtitle").textContent = t.aiSub;
+  document.getElementById("ai-input").placeholder = t.aiPlaceholder;
+  document.getElementById("ai-send").textContent = t.aiSend;
+
   document.getElementById("cv-skills").innerHTML = p.skills.map((s) => `<span class="pill">${esc(s)}</span>`).join("");
 
   document.getElementById("ed-name").value = p.name;
   document.getElementById("ed-headline").value = typeof p.headline === "string" ? p.headline : p.headline[l];
   document.getElementById("ed-phone").value = p.phone || "";
+  document.getElementById("ed-whatsapp").value = getWhatsappDigits(p);
   document.getElementById("ed-email").value = p.email;
   document.getElementById("ed-location").value = p.location;
   document.getElementById("ed-github").value = p.githubUsername;
   document.getElementById("ed-linkedin").value = p.linkedinUrl;
+  document.getElementById("ed-avatar").value = p.avatarUrl || "./assets/avatar.jpg";
 
   const expCards = (p.experience || []).map((ex) => {
     const role = typeof ex.role === "string" ? ex.role : ex.role[l];
-    const items = (Array.isArray(ex.highlights) ? ex.highlights : ex.highlights[l] || []).map((h) => `<li style="margin-bottom:4px;">${esc(h)}</li>`).join("");
-    return `<div class="card"><h3>${esc(role)}</h3><div class="muted" style="font-size:13px;margin-bottom:8px;"><strong>${esc(ex.org)}</strong> · ${esc(ex.period)}</div><ul style="margin:0;padding-left:18px;font-size:13px;">${items}</ul></div>`;
+    const items = (Array.isArray(ex.highlights) ? ex.highlights : ex.highlights[l] || []).map((h) => `<li style="margin-bottom:5px;">${esc(h)}</li>`).join("");
+    return `<div class="card exp-card"><h3>${esc(role)}</h3><div class="muted" style="font-size:13px;margin-bottom:8px;"><strong>${esc(ex.org)}</strong> · ${esc(ex.period)}</div><ul style="margin:0;padding-left:18px;font-size:13px;">${items}</ul></div>`;
   }).join("");
 
   const eduCards = (p.education || []).map((ed) => {
     const deg = typeof ed.degree === "string" ? ed.degree : ed.degree[l];
-    return `<div class="card"><h3>${esc(deg)}</h3><div class="muted" style="font-size:13px;">${esc(ed.institution)} · ${esc(ed.period)}</div></div>`;
+    return `<div class="card edu-card"><h3>${esc(deg)}</h3><div class="muted" style="font-size:13px;">${esc(ed.institution)} · ${esc(ed.period)}</div></div>`;
   }).join("");
   document.getElementById("exp-grid").innerHTML = expCards + eduCards;
 
@@ -418,14 +1173,17 @@ function renderProfile() {
     const area = typeof c.area === "string" ? c.area : c.area[l];
     return `<div class="card"><h3>${esc(area)}</h3><p class="muted" style="font-size:13px;margin:0;">${esc(c.items)}</p></div>`;
   }).join("");
+
+  renderAiPrompts();
 }
 
 function renderKpis() {
   const f = state.fleet;
   const e = state.evals;
+  const isEs = state.lang === "es";
   document.getElementById("kpi-grid").innerHTML = `
-    <div class="kpi"><strong>12+ años</strong><span>Experiencia (desde 2014)</span></div>
-    <div class="kpi"><strong>${f.passingRepos}/${f.totalRepos}</strong><span>Repos BYOX Verificados</span></div>
+    <div class="kpi"><strong>12+ ${isEs ? "años" : "yrs"}</strong><span>${isEs ? "Experiencia (desde 2014)" : "Experience (since 2014)"}</span></div>
+    <div class="kpi"><strong>${f.passingRepos}/${f.totalRepos}</strong><span>${isEs ? "Repos BYOX Verificados" : "Verified BYOX Repos"}</span></div>
     <div class="kpi"><strong>${f.totalTestsPassing}/${f.totalTestsPassing}</strong><span>Tests Pass · ${f.totalViolations} Viol.</span></div>
     <div class="kpi"><strong>${e.initialScore} → ${e.finalScore}</strong><span>Agent Evals Auto-Score</span></div>
   `;
@@ -606,6 +1364,228 @@ function renderDemo() {
   }
 }
 
+/* ---------------- AI AGENT & SCHEDULER ---------------- */
+function getNextBusinessDate() {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  if (d.getDay() === 6) d.setDate(d.getDate() + 2);
+  if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+function appendAiMessage(html, who) {
+  const box = document.getElementById("ai-messages");
+  const div = document.createElement("div");
+  div.className = `msg ${who === "user" ? "msg-user" : "msg-bot"}`;
+  div.innerHTML = html;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+
+function renderSchedulerWidget() {
+  const isEs = state.lang === "es";
+  const defaultDate = getNextBusinessDate();
+  const slots = ["09:30", "11:00", "12:30", "16:00", "17:30"];
+  const uid = "sched-" + Date.now();
+  const html = `
+    <div>
+      <strong>${isEs ? "📅 Agendar reunión con Enmanuel" : "📅 Schedule a meeting with Enmanuel"}</strong>
+      <div class="muted" style="font-size:12px;margin-top:2px;">
+        ${isEs ? "Elige fecha, hora (CET) y confirma por WhatsApp, Google Calendar o .ics:" : "Pick a date, time (CET) and confirm via WhatsApp, Google Calendar, or .ics:"}
+      </div>
+      <div class="sched-card" id="${uid}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label class="muted" style="font-size:11px;">${isEs ? "Fecha" : "Date"}</label>
+            <input type="date" class="sc-date" value="${defaultDate}" min="${new Date().toISOString().slice(0, 10)}" />
+          </div>
+          <div>
+            <label class="muted" style="font-size:11px;">${isEs ? "Duración" : "Duration"}</label>
+            <select class="sc-dur">
+              <option value="15">15 min</option>
+              <option value="30" selected>30 min</option>
+              <option value="45">45 min</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="muted" style="font-size:11px;">${isEs ? "Franja horaria (CET)" : "Time slot (CET)"}</label>
+          <div class="sched-slots">
+            ${slots.map((s, idx) => `<button type="button" class="slot-btn ${idx === 1 ? "active" : ""}" data-slot="${s}">${s}</button>`).join("")}
+          </div>
+        </div>
+        <input type="text" class="sc-name" placeholder="${isEs ? "Tu nombre / Empresa" : "Your name / Company"}" />
+        <input type="text" class="sc-topic" placeholder="${isEs ? "Motivo (ej. Entrevista Senior, Cloud & IA)" : "Topic (e.g. Senior Role, Cloud & AI)"}" />
+        <button type="button" class="btn btn-primary sc-confirm" style="width:100%;">
+          ${isEs ? "Confirmar y generar invitación" : "Confirm & generate invite"}
+        </button>
+        <div class="sc-result"></div>
+      </div>
+    </div>
+  `;
+  const msgEl = appendAiMessage(html, "bot");
+  const card = msgEl.querySelector("#" + uid);
+  let selectedSlot = "11:00";
+
+  card.querySelectorAll(".slot-btn").forEach((btn) => {
+    btn.onclick = () => {
+      card.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedSlot = btn.getAttribute("data-slot");
+    };
+  });
+
+  card.querySelector(".sc-confirm").onclick = () => {
+    const dateVal = card.querySelector(".sc-date").value || defaultDate;
+    const durVal = Number(card.querySelector(".sc-dur").value || 30);
+    const visitor = card.querySelector(".sc-name").value.trim() || (isEs ? "Contacto profesional" : "Recruiter / Partner");
+    const topic = card.querySelector(".sc-topic").value.trim() || (isEs ? "Reunión técnica / Oportunidad profesional" : "Technical discussion / Opportunity");
+
+    const startDt = new Date(`${dateVal}T${selectedSlot}:00`);
+    const endDt = new Date(startDt.getTime() + durVal * 60000);
+    const fmtUtc = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+
+    const title = isEs ? `Reunión: Enmanuel Ramos & ${visitor}` : `Meeting: Enmanuel Ramos & ${visitor}`;
+    const details = `${topic}\nEmail: ${state.profile.email}\nTel/WhatsApp: +${getWhatsappDigits(state.profile)}`;
+
+    const waText = isEs
+      ? `Hola Enmanuel, he agendado una reunión contigo desde tu CV IA:\n📅 Fecha: ${dateVal}\n⏰ Hora: ${selectedSlot} (${durVal} min)\n👤 De: ${visitor}\n📌 Tema: ${topic}`
+      : `Hi Enmanuel, I scheduled a meeting via your AI CV:\n📅 Date: ${dateVal}\n⏰ Time: ${selectedSlot} (${durVal} min)\n👤 From: ${visitor}\n📌 Topic: ${topic}`;
+
+    const waUrl = getWhatsappUrl(state.profile, waText);
+    const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmtUtc(startDt)}/${fmtUtc(endDt)}&details=${encodeURIComponent(details)}`;
+    const mailUrl = `mailto:${encodeURIComponent(state.profile.email)}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(waText)}`;
+
+    const resBox = card.querySelector(".sc-result");
+    resBox.innerHTML = `
+      <div style="font-size:12px;color:var(--success);font-weight:600;margin-top:4px;">
+        ✅ ${isEs ? "Cita lista para confirmar:" : "Meeting ready to confirm:"} ${esc(dateVal)} · ${esc(selectedSlot)} (${durVal}m)
+      </div>
+      <div class="sched-actions">
+        <a class="btn btn-whatsapp" style="padding:6px 10px;font-size:12px;" href="${waUrl}" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn btn-primary" style="padding:6px 10px;font-size:12px;" href="${gcalUrl}" target="_blank" rel="noopener">📆 Google Calendar</a>
+        <button type="button" class="btn sc-ics" style="padding:6px 10px;font-size:12px;">⬇ .ics</button>
+        <a class="btn" style="padding:6px 10px;font-size:12px;" href="${mailUrl}">✉️ Email</a>
+      </div>
+    `;
+    resBox.querySelector(".sc-ics").onclick = () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Enjerr AI CV//EN",
+        "BEGIN:VEVENT",
+        `UID:${Date.now()}@enjerr.github.io`,
+        `DTSTAMP:${fmtUtc(new Date())}`,
+        `DTSTART:${fmtUtc(startDt)}`,
+        `DTEND:${fmtUtc(endDt)}`,
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${topic.replace(/\n/g, " ")}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `reunion-enmanuel-ramos-${dateVal}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+    document.getElementById("ai-messages").scrollTop = document.getElementById("ai-messages").scrollHeight;
+  };
+}
+
+function replyFromAgent(query) {
+  const q = query.toLowerCase();
+  const isEs = state.lang === "es";
+  const p = state.profile;
+
+  if (/(reuni[oó]n|agendar|cita|entrevista|calendario|disponib|schedule|meeting|book|call|slot)/.test(q)) {
+    renderSchedulerWidget();
+    return;
+  }
+
+  if (/(whatsapp|tel[eé]fono|phone|llamar|contacto|email|correo|linkedin|github)/.test(q)) {
+    const wa = getWhatsappUrl(p);
+    appendAiMessage(
+      isEs
+        ? `Puedes contactar directamente con Enmanuel por <strong>WhatsApp</strong> pulsando su teléfono (<a href="${wa}" target="_blank" rel="noopener">+34 ${esc(p.phone)}</a>), por email en <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>, o agendar una reunión aquí mismo.`
+        : `You can reach Enmanuel directly on <strong>WhatsApp</strong> (<a href="${wa}" target="_blank" rel="noopener">+34 ${esc(p.phone)}</a>), via email at <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>, or schedule a meeting right here.`,
+      "bot"
+    );
+    return;
+  }
+
+  if (/(byox|agente|guardrail|eval|spacex|ia|ai|mcp|plataforma)/.test(q)) {
+    appendAiMessage(
+      isEs
+        ? `Enmanuel es <strong>Arquitecto Principal de BYOX</strong> (6 repositorios públicos en GitHub): <code>byox-git</code>, <code>byox-shell</code>, <code>byox-http</code> (TCP puro), <code>byox-db</code> (WAL) y <code>byox-lang</code> (linter AST), con pipeline <strong>Agent Evals</strong> (12.5 → 100/100) y <strong>Hard Guardrails</strong> (24/24 tests, 0 violaciones). Además cursa el Grado en Ingeniería en IA.`
+        : `Enmanuel is the <strong>Lead Architect of BYOX</strong> (6 public GitHub repos): <code>byox-git</code>, <code>byox-shell</code>, <code>byox-http</code> (raw TCP), <code>byox-db</code> (WAL), and <code>byox-lang</code> (AST linter), featuring an <strong>Agent Evals</strong> pipeline (12.5 → 100/100) and <strong>Hard Guardrails</strong> (24/24 passing tests, 0 violations).`,
+      "bot"
+    );
+    return;
+  }
+
+  if (/(stack|tecnolog|java|spring|cloud|aws|gcp|docker|mongo|react|python|typescript)/.test(q)) {
+    appendAiMessage(
+      isEs
+        ? `<strong>Stack principal:</strong><br>• <strong>Backend:</strong> Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Spring Integration, Python, C#<br>• <strong>Frontend:</strong> TypeScript, React, Angular, Node.js, Flutter<br>• <strong>Cloud & Datos:</strong> Docker, GCP, AWS, Oracle PL/SQL, MongoDB (SI Architect Certified 2024)<br>• <strong>IA:</strong> Agentes autónomos, Agent Evals, Guardrails, Playwright MCP.`
+        : `<strong>Core Stack:</strong><br>• <strong>Backend:</strong> Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Spring Integration, Python, C#<br>• <strong>Frontend:</strong> TypeScript, React, Angular, Node.js, Flutter<br>• <strong>Cloud & Data:</strong> Docker, GCP, AWS, Oracle PL/SQL, MongoDB (SI Architect Certified 2024)<br>• <strong>AI:</strong> Autonomous agents, Agent Evals, Guardrails, Playwright MCP.`,
+      "bot"
+    );
+    return;
+  }
+
+  if (/(experienc|indra|minsait|caixabank|santander|vodafone|abanca|cajamar|viewnext|plexus|a[ñn]os|resumen|summary)/.test(q)) {
+    appendAiMessage(
+      isEs
+        ? `Cuenta con <strong>más de 12 años de experiencia</strong> (desde 2014):<br>• <strong>Indra / Minsait (2022–Act.):</strong> Consultor Senior en microservicios críticos y batch para CaixaBank, Banco Santander, Vodafone, Seguridad Social y Ministerio de Energía.<br>• <strong>Tecnologías Plexus (2021–2022):</strong> Medios de Pago en ABANCA.<br>• <strong>Viewnext / IBM (2019–2021):</strong> Microservicios bancarios en BCC-Cajamar.<br>• <strong>Cajamar (2014–2019):</strong> Big Data y Analítica Estratégica.`
+        : `Enmanuel brings <strong>12+ years of experience</strong> (since 2014):<br>• <strong>Indra / Minsait (2022–Present):</strong> Senior Consultant leading critical microservices & batch systems for CaixaBank, Banco Santander, Vodafone, Social Security, and Ministry of Energy.<br>• <strong>Tecnologías Plexus (2021–2022):</strong> Payment Systems at ABANCA.<br>• <strong>Viewnext / IBM (2019–2021):</strong> Banking microservices at BCC-Cajamar.<br>• <strong>Cajamar (2014–2019):</strong> Big Data & Strategic Analytics.`,
+      "bot"
+    );
+    return;
+  }
+
+  appendAiMessage(
+    isEs
+      ? `Soy <strong>Enjerr AI</strong>, el asistente del CV de Enmanuel Ramos. Puedo explicarte su experiencia en <strong>Indra/Minsait & Banca</strong>, su stack <strong>Java/Spring/Cloud/IA</strong>, la plataforma <strong>BYOX</strong>, o ayudarte a <strong>agendar una reunión</strong> o escribirle por WhatsApp.`
+      : `I'm <strong>Enjerr AI</strong>, Enmanuel Ramos's interactive CV assistant. Ask me about his <strong>Indra/Minsait & Banking</strong> experience, <strong>Java/Spring/Cloud/AI</strong> stack, the <strong>BYOX</strong> platform, or ask to <strong>schedule a meeting</strong>!`,
+    "bot"
+  );
+}
+
+function renderAiPrompts() {
+  const box = document.getElementById("ai-prompts");
+  box.innerHTML = I18N[state.lang].prompts.map((label) => `<button type="button" class="prompt-chip">${esc(label)}</button>`).join("");
+  box.querySelectorAll(".prompt-chip").forEach((btn) => {
+    btn.onclick = () => {
+      const text = btn.textContent;
+      appendAiMessage(esc(text), "user");
+      setTimeout(() => replyFromAgent(text), 220);
+    };
+  });
+}
+
+function openAiPanel(mode) {
+  const panel = document.getElementById("ai-panel");
+  panel.classList.add("open");
+  if (!state.aiBooted) {
+    state.aiBooted = true;
+    const isEs = state.lang === "es";
+    appendAiMessage(
+      isEs
+        ? "¡Hola! Soy <strong>Enjerr AI</strong>. Pregúntame cualquier detalle del currículum de Enmanuel o pulsa <strong>Agendar reunión</strong> para reservar fecha y hora."
+        : "Hi! I'm <strong>Enjerr AI</strong>. Ask me anything about Enmanuel's CV or click <strong>Schedule meeting</strong> to book a call.",
+      "bot"
+    );
+  }
+  if (mode === "schedule") {
+    renderSchedulerWidget();
+  }
+  document.getElementById("ai-input").focus();
+}
+
 async function hydrateFromJsonFiles() {
   try {
     const [pRes, fRes, eRes] = await Promise.all([
@@ -628,6 +1608,7 @@ async function hydrateFromJsonFiles() {
 document.getElementById("lang-btn").onclick = () => {
   state.lang = state.lang === "es" ? "en" : "es";
   renderProfile();
+  renderKpis();
 };
 document.getElementById("theme-btn").onclick = () => {
   const cur = document.documentElement.getAttribute("data-theme");
@@ -641,10 +1622,12 @@ document.getElementById("apply-profile-btn").onclick = () => {
   state.profile.name = document.getElementById("ed-name").value;
   state.profile.headline = document.getElementById("ed-headline").value;
   state.profile.phone = document.getElementById("ed-phone").value;
+  state.profile.whatsappNumber = document.getElementById("ed-whatsapp").value;
   state.profile.email = document.getElementById("ed-email").value;
   state.profile.location = document.getElementById("ed-location").value;
   state.profile.githubUsername = document.getElementById("ed-github").value;
   state.profile.linkedinUrl = document.getElementById("ed-linkedin").value;
+  state.profile.avatarUrl = document.getElementById("ed-avatar").value;
   renderProfile();
   renderFleet();
 };
@@ -670,6 +1653,26 @@ document.getElementById("demo-tabs").onclick = (ev) => {
   state.demo = btn.getAttribute("data-demo");
   document.querySelectorAll("#demo-tabs .tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
   renderDemo();
+};
+
+document.getElementById("ai-fab").onclick = () => {
+  const panel = document.getElementById("ai-panel");
+  if (panel.classList.contains("open")) panel.classList.remove("open");
+  else openAiPanel("chat");
+};
+document.getElementById("ai-close").onclick = () => {
+  document.getElementById("ai-panel").classList.remove("open");
+};
+document.getElementById("cta-ai-agent").onclick = () => openAiPanel("chat");
+document.getElementById("cta-schedule").onclick = () => openAiPanel("schedule");
+document.getElementById("ai-form").onsubmit = (ev) => {
+  ev.preventDefault();
+  const inp = document.getElementById("ai-input");
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = "";
+  appendAiMessage(esc(text), "user");
+  setTimeout(() => replyFromAgent(text), 220);
 };
 
 renderProfile();
