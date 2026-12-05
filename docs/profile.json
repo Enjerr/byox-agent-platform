@@ -17,16 +17,17 @@
     "en": "Open to senior software engineering, cloud architecture, automation, and autonomous agent infrastructure roles"
   },
   "summary": {
-    "es": "Ingeniero de Software y Consultor Tecnológico Senior con más de 12 años de experiencia (desde 2014) en consultoría tecnológica, análisis de datos y arquitecturas distribuidas de microservicios con ecosistema Spring (Spring Boot, Spring Cloud, Spring Batch, Spring Integration). Actualmente en Indra / Minsait liderando desarrollos backend de alta criticidad para grandes clientes del sector bancario, telecomunicaciones y sector público (CaixaBank, Banco Santander, Vodafone, Seguridad Social y Ministerio de Energía), procesos batch masivos, contenerización con Docker, entornos Cloud (GCP/AWS) e integración de flujos asistidos por agentes autónomos de IA en el ciclo de vida del software (SDLC). Amplia trayectoria actuando como nexo técnico y funcional entre negocio y desarrollo bajo marcos ágiles (Scrum), traduciendo requisitos complejos en soluciones escalables, seguras y trazables.",
-    "en": "Senior Software Engineer and Technology Consultant with 12+ years of experience (since 2014) in technology consulting, data analytics, and distributed microservice architectures with the Spring ecosystem (Spring Boot, Spring Cloud, Spring Batch, Spring Integration). Currently at Indra / Minsait leading mission-critical backend development for banking, telecom, and public-sector clients (CaixaBank, Banco Santander, Vodafone, Social Security, and Ministry of Energy), massive batch pipelines, Docker containerization, Cloud environments (GCP/AWS), and autonomous AI agent workflows across the SDLC under Scrum."
+    "es": "Ingeniero de Software y Consultor Tecnológico Senior con amplia trayectoria en consultoría tecnológica, análisis de datos y arquitecturas distribuidas de microservicios con ecosistema Spring (Spring Boot, Spring Cloud, Spring Batch, Spring Integration). 3 años de experiencia en Google Cloud Platform (GCP: ETL, Dataflow, BigQuery, Dataproc, Cloud Storage, Pub/Sub y pipelines de datos) e integración de LLMs, RAG, MCP (Model Context Protocol) y agentes autónomos de IA en el SDLC. Actualmente en Indra / Minsait liderando desarrollos backend y de datos de alta criticidad para CaixaBank, Banco Santander, Vodafone, Seguridad Social y Ministerio de Energía bajo Scrum.",
+    "en": "Senior Software Engineer and Technology Consultant with extensive experience in technology consulting, data analytics, and distributed microservice architectures with the Spring ecosystem (Spring Boot, Spring Cloud, Spring Batch, Spring Integration). 3 years of hands-on experience in Google Cloud Platform (GCP: ETL, Dataflow, BigQuery, Dataproc, Cloud Storage, Pub/Sub & data pipelines) as well as LLMs, RAG, MCP (Model Context Protocol), and autonomous AI agents across the SDLC. Currently at Indra / Minsait leading mission-critical backend and data systems for CaixaBank, Banco Santander, Vodafone, Social Security, and Ministry of Energy under Scrum."
   },
   "skills": [
     "Java (SE8 / SE21) & Spring Ecosystem",
     "Spring Boot / Cloud / Batch / Integration",
     "TypeScript / Node.js / React / Angular",
     "Python / C# / Dart & Flutter",
-    "Docker / GCP / AWS",
+    "Docker / GCP (ETL, BigQuery, Dataflow, Dataproc) / AWS",
     "Oracle (PL/SQL) / MongoDB / SQL Server",
+    "LLMs, RAG & MCP (Model Context Protocol)",
     "Autonomous AI Agents & Agent Evals",
     "Hard Guardrails & Playwright MCP",
     "MongoDB SI Architect Certified (2024)",
@@ -42,8 +43,8 @@
       "items": "React JS, Angular, Node.js, JavaScript / TypeScript, HTML5, CSS3, Dart / Flutter."
     },
     {
-      "area": { "es": "Cloud, Contenedores e IA", "en": "Cloud, Containers & AI" },
-      "items": "Docker, Google Cloud Platform (GCP), AWS, Machine Learning, flujos asistidos por LLMs y agentes autónomos (Copilot, Agent Evals, Guardrails, Playwright MCP)."
+      "area": { "es": "Cloud, Contenedores e IA (LLMs / RAG / MCP)", "en": "Cloud, Containers & AI (LLMs / RAG / MCP)" },
+      "items": "GCP (3 años en ETL, BigQuery, Dataflow, Dataproc, Cloud Storage, Pub/Sub, Cloud Run), AWS, Docker, LLMs, RAG (Retrieval-Augmented Generation), MCP (Model Context Protocol), Machine Learning, agentes autónomos, Agent Evals y Guardrails."
     },
     {
       "area": { "es": "Bases de Datos y Datos", "en": "Databases & Data" },
@@ -65,12 +66,12 @@
       "highlights": {
         "es": [
           "Arquitectura de microservicios y procesos batch críticos: Diseño, desarrollo y evolución de software empresarial y bancario de alta criticidad para clientes referentes como CaixaBank, Banco Santander, Vodafone, Seguridad Social y Ministerio de Energía, empleando Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Hibernate/JPA y bases de datos Oracle (PL/SQL) y MongoDB.",
-          "Integración de Agentes de IA, Cloud y DevOps: Implementación de flujos de desarrollo asistidos por agentes autónomos de IA (Copilot, asistentes IA) en el SDLC, contenerización con Docker, despliegue en Google Cloud Platform (GCP) y AWS, control de versiones y pruebas unitarias con JUnit.",
+          "Integración de Agentes de IA (LLMs, RAG, MCP), Cloud y Data (3 años de experiencia): Desarrollo de pipelines ETL y procesos de datos en Google Cloud Platform (BigQuery, Dataflow, Dataproc, Cloud Storage, Pub/Sub), Docker, AWS y flujos asistidos por agentes autónomos en el SDLC con JUnit.",
           "Interlocución con cliente y liderazgo ágil: Toma directa de requisitos funcionales y técnicos con stakeholders públicos y privados, evaluación de impacto en subsistemas interconectados, documentación de patrones reutilizables y coordinación operativa bajo metodología Scrum."
         ],
         "en": [
           "Microservice architecture & mission-critical batch processing: Design and evolution of enterprise and banking software for CaixaBank, Banco Santander, Vodafone, Social Security, and Ministry of Energy using Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Hibernate/JPA, Oracle (PL/SQL), and MongoDB.",
-          "AI Agents, Cloud & DevOps integration: Autonomous AI agent-assisted SDLC workflows (Copilot, AI assistants), Docker containerization, deployments on Google Cloud Platform (GCP) and AWS, version control, and JUnit testing.",
+          "AI Agents (LLMs, RAG, MCP), Cloud & Data (3 years of experience): Built ETL and data pipelines on Google Cloud Platform (BigQuery, Dataflow, Dataproc, Cloud Storage, Pub/Sub), Docker, AWS, and autonomous AI agent SDLC workflows with JUnit testing.",
           "Client stakeholder leadership & Scrum: Direct functional/technical requirement gathering across public and private stakeholders, cross-system impact analysis, reusable pattern documentation, and agile coordination."
         ]
       }

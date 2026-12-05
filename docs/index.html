@@ -862,16 +862,17 @@ const FALLBACK_PROFILE = {
     en: "Open to senior software engineering, cloud architecture, automation, and autonomous agent infrastructure roles"
   },
   summary: {
-    es: "Ingeniero de Software y Consultor Tecnológico Senior con más de 12 años de experiencia (desde 2014) en consultoría tecnológica, análisis de datos y arquitecturas distribuidas de microservicios con ecosistema Spring (Spring Boot, Spring Cloud, Spring Batch, Spring Integration). Actualmente en Indra / Minsait liderando desarrollos backend de alta criticidad para grandes clientes del sector bancario, telecomunicaciones y sector público (CaixaBank, Banco Santander, Vodafone, Seguridad Social y Ministerio de Energía), procesos batch masivos, contenerización con Docker, entornos Cloud (GCP/AWS) e integración de flujos asistidos por agentes autónomos de IA en el SDLC bajo Scrum.",
-    en: "Senior Software Engineer and Technology Consultant with 12+ years of experience (since 2014) in technology consulting, data analytics, and distributed microservice architectures with the Spring ecosystem. Currently at Indra / Minsait leading mission-critical backend systems for CaixaBank, Banco Santander, Vodafone, Social Security, and Ministry of Energy, massive batch pipelines, Docker, GCP/AWS, and autonomous AI agent SDLC workflows under Scrum."
+    es: "Ingeniero de Software y Consultor Tecnológico Senior con amplia trayectoria en consultoría tecnológica, análisis de datos y arquitecturas distribuidas de microservicios con ecosistema Spring. 3 años de experiencia en Google Cloud Platform (GCP: ETL, Dataflow, BigQuery, Dataproc, Cloud Storage, Pub/Sub y pipelines de datos) e integración de LLMs, RAG, MCP (Model Context Protocol) y agentes autónomos de IA en el SDLC bajo Scrum.",
+    en: "Senior Software Engineer and Technology Consultant with extensive experience in technology consulting, data analytics, and distributed microservice architectures with the Spring ecosystem. 3 years of hands-on experience in Google Cloud Platform (GCP: ETL, Dataflow, BigQuery, Dataproc, Cloud Storage, Pub/Sub & data pipelines) as well as LLMs, RAG, MCP (Model Context Protocol), and autonomous AI agents across the SDLC under Scrum."
   },
   skills: [
     "Java (SE8 / SE21) & Spring Ecosystem",
     "Spring Boot / Cloud / Batch / Integration",
     "TypeScript / Node.js / React / Angular",
     "Python / C# / Dart & Flutter",
-    "Docker / GCP / AWS",
+    "Docker / GCP (ETL, BigQuery, Dataflow, Dataproc) / AWS",
     "Oracle (PL/SQL) / MongoDB / SQL Server",
+    "LLMs, RAG & MCP (Model Context Protocol)",
     "Autonomous AI Agents & Agent Evals",
     "Hard Guardrails & Playwright MCP",
     "MongoDB SI Architect Certified (2024)",
@@ -880,7 +881,7 @@ const FALLBACK_PROFILE = {
   stackCategories: [
     { area: { es: "Backend y Microservicios", en: "Backend & Microservices" }, items: "Java (SE8 / SE21), Spring Boot, Spring Cloud, Spring Batch, Spring Integration, Spring DI, Hibernate/JPA, Python, C#, PHP, APIs REST." },
     { area: { es: "Frontend y Movilidad", en: "Frontend & Mobile" }, items: "React JS, Angular, Node.js, JavaScript / TypeScript, HTML5, CSS3, Dart / Flutter." },
-    { area: { es: "Cloud, Contenedores e IA", en: "Cloud, Containers & AI" }, items: "Docker, Google Cloud Platform (GCP), AWS, Machine Learning, flujos asistidos por LLMs y agentes autónomos (Copilot, Agent Evals, Guardrails, Playwright MCP)." },
+    { area: { es: "Cloud, Contenedores e IA (LLMs / RAG / MCP)", en: "Cloud, Containers & AI (LLMs / RAG / MCP)" }, items: "GCP (3 años en ETL, BigQuery, Dataflow, Dataproc, Cloud Storage, Pub/Sub, Cloud Run), AWS, Docker, LLMs, RAG, MCP (Model Context Protocol), Machine Learning, agentes autónomos, Agent Evals y Guardrails." },
     { area: { es: "Bases de Datos y Datos", en: "Databases & Data" }, items: "Oracle (PL/SQL), MongoDB (NoSQL), SQL Server, MySQL, Big Data & Analytics, Power BI, R." },
     { area: { es: "DevOps y Certificaciones", en: "DevOps & Certifications" }, items: "MongoDB SI Architect Certified (2024), Git, Bitbucket, Maven, JUnit, Bash, Scrum y seguridad de la información." }
   ],
@@ -892,12 +893,12 @@ const FALLBACK_PROFILE = {
       highlights: {
         es: [
           "Arquitectura de microservicios y procesos batch críticos para CaixaBank, Banco Santander, Vodafone, Seguridad Social y Ministerio de Energía con Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Hibernate/JPA, Oracle (PL/SQL) y MongoDB.",
-          "Integración de Agentes de IA, Cloud y DevOps: flujos asistidos por agentes autónomos de IA en el SDLC, Docker, GCP, AWS y pruebas unitarias con JUnit.",
+          "Integración de Agentes de IA (LLMs, RAG, MCP), Cloud y Data (3 años de experiencia): pipelines ETL y datos en Google Cloud Platform (BigQuery, Dataflow, Dataproc, Cloud Storage, Pub/Sub), Docker, AWS y flujos autónomos en el SDLC con JUnit.",
           "Interlocución directa con stakeholders públicos y privados, evaluación de impacto, documentación de patrones reutilizables y coordinación bajo Scrum."
         ],
         en: [
           "Mission-critical microservices and batch pipelines for CaixaBank, Banco Santander, Vodafone, Social Security, and Ministry of Energy with Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Hibernate/JPA, Oracle (PL/SQL), and MongoDB.",
-          "AI Agents, Cloud & DevOps: autonomous AI agent workflows across the SDLC, Docker, GCP, AWS, and JUnit testing.",
+          "AI Agents (LLMs, RAG, MCP), Cloud & Data (3 years of experience): ETL and data pipelines on Google Cloud Platform (BigQuery, Dataflow, Dataproc, Cloud Storage, Pub/Sub), Docker, AWS, and autonomous AI agent SDLC workflows with JUnit.",
           "Direct stakeholder leadership, cross-system impact analysis, reusable patterns, and Scrum delivery."
         ]
       }
@@ -1182,7 +1183,7 @@ function renderKpis() {
   const e = state.evals;
   const isEs = state.lang === "es";
   document.getElementById("kpi-grid").innerHTML = `
-    <div class="kpi"><strong>12+ ${isEs ? "años" : "yrs"}</strong><span>${isEs ? "Experiencia (desde 2014)" : "Experience (since 2014)"}</span></div>
+    <div class="kpi"><strong>3 ${isEs ? "años" : "yrs"}</strong><span>${isEs ? "GCP (ETL, Data) & IA" : "GCP (ETL, Data) & AI"}</span></div>
     <div class="kpi"><strong>${f.passingRepos}/${f.totalRepos}</strong><span>${isEs ? "Repos BYOX Verificados" : "Verified BYOX Repos"}</span></div>
     <div class="kpi"><strong>${f.totalTestsPassing}/${f.totalTestsPassing}</strong><span>Tests Pass · ${f.totalViolations} Viol.</span></div>
     <div class="kpi"><strong>${e.initialScore} → ${e.finalScore}</strong><span>Agent Evals Auto-Score</span></div>
@@ -1527,11 +1528,11 @@ function replyFromAgent(query) {
     return;
   }
 
-  if (/(stack|tecnolog|java|spring|cloud|aws|gcp|docker|mongo|react|python|typescript)/.test(q)) {
+  if (/(stack|tecnolog|java|spring|cloud|aws|gcp|docker|mongo|react|python|typescript|llm|rag|mcp|etl|data|bigquery|dataflow)/.test(q)) {
     appendAiMessage(
       isEs
-        ? `<strong>Stack principal:</strong><br>• <strong>Backend:</strong> Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Spring Integration, Python, C#<br>• <strong>Frontend:</strong> TypeScript, React, Angular, Node.js, Flutter<br>• <strong>Cloud & Datos:</strong> Docker, GCP, AWS, Oracle PL/SQL, MongoDB (SI Architect Certified 2024)<br>• <strong>IA:</strong> Agentes autónomos, Agent Evals, Guardrails, Playwright MCP.`
-        : `<strong>Core Stack:</strong><br>• <strong>Backend:</strong> Java (SE8/SE21), Spring Boot, Spring Cloud, Spring Batch, Spring Integration, Python, C#<br>• <strong>Frontend:</strong> TypeScript, React, Angular, Node.js, Flutter<br>• <strong>Cloud & Data:</strong> Docker, GCP, AWS, Oracle PL/SQL, MongoDB (SI Architect Certified 2024)<br>• <strong>AI:</strong> Autonomous agents, Agent Evals, Guardrails, Playwright MCP.`,
+        ? `<strong>Stack principal (3 años en GCP Data/ETL & IA):</strong><br>• <strong>GCP & Data:</strong> ETL, BigQuery, Dataflow, Dataproc, Cloud Storage, Pub/Sub, Cloud Run<br>• <strong>IA Generativa:</strong> LLMs, RAG (Retrieval-Augmented Generation), MCP (Model Context Protocol), Agent Evals & Guardrails<br>• <strong>Backend:</strong> Java (SE8/SE21), Spring Boot/Cloud/Batch/Integration, Python, C#<br>• <strong>Frontend & BD:</strong> TypeScript, React, Angular, Node.js, Oracle PL/SQL, MongoDB (SI Architect Certified 2024)`
+        : `<strong>Core Stack (3 yrs in GCP Data/ETL & AI):</strong><br>• <strong>GCP & Data:</strong> ETL, BigQuery, Dataflow, Dataproc, Cloud Storage, Pub/Sub, Cloud Run<br>• <strong>GenAI:</strong> LLMs, RAG (Retrieval-Augmented Generation), MCP (Model Context Protocol), Agent Evals & Guardrails<br>• <strong>Backend:</strong> Java (SE8/SE21), Spring Boot/Cloud/Batch/Integration, Python, C#<br>• <strong>Frontend & DB:</strong> TypeScript, React, Angular, Node.js, Oracle PL/SQL, MongoDB (SI Architect Certified 2024)`,
       "bot"
     );
     return;
